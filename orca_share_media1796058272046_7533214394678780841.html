@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1769c2">
+<title>TECHBUDDY | Your Friendly Technology Guide</title>
+<style>
+:root{--blue:#2468d8;--deep:#12356f;--sky:#eaf2ff;--ink:#17263c;--muted:#65758b;--line:#dce6f1;--white:#fff;--bg:#f4f7fb;--green:#168653;--red:#c43b48;--shadow:0 12px 32px #16365b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden,[hidden]{display:none!important}
+#app.hidden{display:none!important}
+#auth.hidden{display:none!important}.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 12% 12%,#76b7ff55 0 2px,transparent 3px),radial-gradient(circle at 88% 82%,#ffffff30 0 3px,transparent 4px),linear-gradient(135deg,#102f66,#2479df)}.auth-card{width:min(100%,430px);background:#fff;border-radius:24px;padding:30px;border:1px solid #ffffffaa;box-shadow:0 22px 60px #061b3b45}.brand{text-align:center;margin-bottom:22px}.brand-mark{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:18px;background:var(--sky);font-size:32px}.brand h1{margin:8px 0 0;color:var(--deep);font-size:29px}.brand p{margin:0;color:var(--muted)}.auth-card h2{margin:8px 0 14px;text-align:center}.field{margin:12px 0}.field label{display:block;font-weight:650;font-size:13px;margin-bottom:5px}.field input,.search-input,.editor{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);outline:none}.field input:focus,.search-input:focus,.editor:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769c21a}.password-row{display:flex;gap:7px}.password-row input{flex:1;min-width:0}.small-btn{padding:8px 11px;border:1px solid var(--line);background:#f8fbff;border-radius:9px;color:var(--deep)}.primary,.secondary,.danger,.success{border:0;border-radius:10px;padding:11px 16px;font-weight:700}.primary{background:var(--blue);color:#fff}.primary:hover{background:var(--deep)}.secondary{background:var(--sky);color:var(--deep)}.danger{background:#fff0f1;color:var(--red)}.success{background:#e9f8f0;color:var(--green)}.full{width:100%}.auth-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:15px;font-size:14px}.link{color:var(--blue);font-weight:650;text-decoration:none;cursor:pointer}.message{min-height:22px;font-size:13px;color:var(--red);margin:8px 0}.hint{font-size:12px;color:var(--muted)}.remember{display:flex;gap:8px;align-items:center;font-size:13px;margin:10px 0}.demo{background:#f4f8fd;border:1px dashed #b7cce4;border-radius:10px;padding:10px;font-size:13px;margin-top:16px}
+#app{min-height:100vh}.topbar{background:linear-gradient(110deg,#103d78,#2079d1);color:#fff;padding:18px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.top-brand{display:flex;align-items:center;gap:12px}.top-brand .mark{font-size:30px}.top-brand h1{font-size:23px;margin:0;letter-spacing:.5px}.top-brand p{margin:0;font-size:12px;color:#dcecff}.top-actions{display:flex;gap:8px;align-items:center}.top-actions button{background:#ffffff20;border:1px solid #ffffff50;color:#fff;border-radius:9px;padding:8px 12px}.nav{background:#fff;border-bottom:1px solid var(--line);padding:0 max(12px,calc((100% - 1180px)/2));display:flex;gap:5px;overflow-x:auto;white-space:nowrap}.nav button{background:transparent;border:0;padding:14px 13px;color:#52647a;font-weight:650;border-bottom:3px solid transparent}.nav button.active,.nav button:hover{color:var(--blue);border-bottom-color:var(--blue)}@media(min-width:801px){.nav button[data-page="profile"]{margin-left:auto}}.container{max-width:1180px;margin:auto;padding:24px 18px 45px}.hero{background:linear-gradient(120deg,#e5f2ff,#fff);border:1px solid #d8eaff;border-radius:20px;padding:25px;display:grid;grid-template-columns:1.4fr .6fr;gap:15px;align-items:center;margin-bottom:22px}.hero h2{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:6px 0 10px;color:var(--deep)}.hero p{color:var(--muted);margin:0}.hero-art{text-align:center;font-size:86px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:8px 0 16px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:3px 0 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow)}.feature{cursor:pointer;transition:.2s}.feature:hover{transform:translateY(-3px);border-color:#a9cbed}.feature .emoji{font-size:32px}.feature h3{margin:8px 0 4px}.feature p{margin:0;color:var(--muted);font-size:14px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}.panel h3{margin-top:0}.lesson-list,.tutorial-list{display:grid;gap:12px}.lesson{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.lesson summary{cursor:pointer;padding:14px 16px;font-weight:750;color:var(--deep);background:#f8fbff}.lesson-content{padding:5px 17px 16px}.lesson-content li{margin:5px 0}.muted{color:var(--muted)}.tag{display:inline-block;padding:4px 9px;border-radius:30px;background:var(--sky);color:var(--deep);font-size:12px;font-weight:700}.shortcut-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.shortcut-tools input{flex:1;min-width:190px}.shortcut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.shortcut{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff}.shortcut kbd{background:#edf3fa;border:1px solid #d4e0ed;border-bottom-width:2px;border-radius:6px;padding:4px 7px;font-size:12px;font-weight:800;white-space:nowrap}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tabs button{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 12px;border-radius:30px}.tabs button.active{background:var(--blue);border-color:var(--blue);color:#fff}.editor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.editor-wrap label{font-weight:750;display:block;margin-bottom:6px}.editor{height:220px;background:#101c2e;color:#d6e9ff;border-color:#263b58;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;tab-size:2}.code-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.preview{width:100%;height:310px;border:1px solid var(--line);border-radius:12px;background:white}.tutorial-card h3{margin:5px 0}.tutorial-card p{color:var(--muted);margin:5px 0 12px}.tutorial-card ol{padding-left:22px}.news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.news-card{border:1px solid var(--line);border-radius:14px;padding:17px;background:#fff}.news-icon{font-size:30px}.news-card h3{margin:6px 0}.news-card p{color:var(--muted);margin:0}.nav button[data-page="profile"]{margin-left:auto}.footer{text-align:center;color:var(--muted);padding:20px 10px;font-size:13px}.notice{padding:12px 14px;border-radius:10px;background:#fff8e8;color:#79520a;font-size:13px;margin:12px 0}.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.about-grid .card{box-shadow:none}.empty{padding:25px;text-align:center;color:var(--muted)}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.editor-grid{grid-template-columns:1fr}.editor{height:170px}.hero{grid-template-columns:1fr}.hero-art{display:none}.about-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.container{padding:16px 12px 35px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:14px}.feature h3{font-size:15px}.feature p{font-size:12px}.shortcut-grid,.news-grid{grid-template-columns:1fr}.topbar{padding:14px}.top-brand h1{font-size:20px}.hero{padding:19px}.auth-card{padding:23px}}
+
+@media print{
+  body *{visibility:hidden!important}
+  #certificatePrint,#certificatePrint *{visibility:visible!important}
+  #certificatePrint{position:absolute;left:0;top:0;width:100%;margin:0!important;box-shadow:none!important}
+  .certificate-actions,.no-print{display:none!important}
+  @page{size:landscape;margin:12mm}
+}
+.certificate{background:linear-gradient(135deg,#fff,#f0f7ff);border:8px double #1c63ad;border-radius:12px;padding:34px 24px;text-align:center;color:#17365f;margin:18px 0;}
+.certificate .cert-kicker{letter-spacing:4px;color:#236fc0;font-weight:800;font-size:13px}
+.certificate h2{font-family:Georgia,serif;font-size:clamp(28px,5vw,44px);margin:12px 0;color:#16477f}
+.certificate .cert-name{font-family:Georgia,serif;font-size:clamp(25px,4vw,38px);font-weight:700;border-bottom:2px solid #9db9d8;display:inline-block;padding:5px 22px;margin:12px 0}
+.certificate .cert-course{font-weight:800;font-size:20px;color:#174d86}
+.certificate .cert-footer{display:flex;justify-content:space-around;gap:18px;margin-top:35px;flex-wrap:wrap}
+.certificate .cert-footer span{border-top:1px solid #7895b4;padding:7px 20px;min-width:150px;font-size:13px}
+
+
+/* UNIQUE TECHBUDDY DESIGN REFRESH */
+:root{--blue:#2878f0;--deep:#102a56;--sky:#eaf5ff;--ink:#14243d;--muted:#687b94;--line:#d8e5f2;--bg:#f3f7fd;--shadow:0 16px 38px rgba(22,61,112,.09)}
+body{background:radial-gradient(ellipse at 8% 5%,rgba(77,164,255,.12),transparent 32%),radial-gradient(ellipse at 95% 30%,rgba(80,210,224,.10),transparent 30%),#f3f7fd;color:var(--ink)}
+.auth-wrap{background:radial-gradient(circle at 15% 20%,#48b9ff33,transparent 24%),radial-gradient(circle at 85% 80%,#6ce4dc22,transparent 26%),linear-gradient(135deg,#081d42 0%,#124b91 55%,#1479bd 100%)}
+.auth-card{border-radius:28px;border:1px solid #ffffffa8;box-shadow:0 28px 75px #061a3c66;position:relative;overflow:hidden}
+.auth-card:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#29c4d8,#4c8cff,#8c7bff)}
+.brand-mark{background:linear-gradient(145deg,#e0f6ff,#dce7ff);border:1px solid #cfe3ff;box-shadow:0 8px 20px #1b64ae18}
+.topbar{background:linear-gradient(112deg,#081d42 0%,#104b8e 52%,#087eaf 100%);padding-top:20px;padding-bottom:20px;position:relative;overflow:hidden}
+.topbar:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-70px;top:-155px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}
+.top-brand,.top-actions{position:relative;z-index:1}.top-brand .mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#ffffff18;border:1px solid #ffffff35}
+.top-brand h1{letter-spacing:1.5px;font-weight:850}.top-brand p{font-size:13px}
+.top-actions button{border-radius:999px;background:#ffffff17;border-color:#ffffff55;transition:.2s}.top-actions button:hover{background:#ffffff2d;transform:translateY(-1px)}
+.nav{padding-top:7px;padding-bottom:7px;gap:7px;border-bottom:1px solid #dce8f5;box-shadow:0 5px 18px #183d6610}
+.nav button{border:0;border-radius:999px;padding:10px 17px;margin:3px 0;transition:.2s}
+.nav button.active,.nav button:hover{background:#e9f3ff;color:#1766cf;border-bottom-color:transparent}
+@media(min-width:801px){.nav button[data-page="profile"]{margin-left:auto}}
+.container{padding-top:30px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#0e3266 0%,#145ca6 60%,#087fae 100%);border:0;border-radius:26px;padding:34px;color:white;box-shadow:0 20px 45px #123f7625}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;z-index:-1;pointer-events:none}.hero:before{width:260px;height:260px;right:8%;top:-170px;border:1px solid #ffffff30;box-shadow:0 0 0 25px #ffffff0b,0 0 0 55px #ffffff08}.hero:after{width:150px;height:150px;right:-50px;bottom:-100px;background:#49d3d522}
+.hero h2{color:#fff}.hero p{color:#e0efff}.hero .eyebrow{color:#8fe9f0}.hero-art{filter:drop-shadow(0 10px 10px #001c3c40)}
+.section-head h2{letter-spacing:-.6px}.section-head p{color:#73839a}
+.grid{gap:17px}.card,.panel{border:1px solid #dce7f2;border-radius:20px;box-shadow:0 12px 30px rgba(27,64,110,.065);transition:transform .22s,box-shadow .22s,border-color .22s}
+.feature{position:relative;overflow:hidden;min-height:180px;padding:21px;background:linear-gradient(145deg,#fff 0%,#fbfdff 100%)}
+.feature:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#35c5d4,#367df1);opacity:.0;transition:.2s}
+.feature:hover{transform:translateY(-5px);border-color:#9fc8f1;box-shadow:0 18px 36px rgba(31,94,164,.13)}.feature:hover:before{opacity:1}
+.feature .emoji{display:inline-grid;place-items:center;width:55px;height:55px;border-radius:17px;background:linear-gradient(145deg,#e8f5ff,#f0f4ff);font-size:29px}
+.feature h3{margin-top:14px;color:#17345e}.feature p{font-size:13px;line-height:1.7}
+.panel{padding:23px;background:linear-gradient(145deg,#fff,#fbfdff)}
+.lesson{border-radius:15px;border-color:#e0eaf4}.lesson summary{background:linear-gradient(90deg,#eef6ff,#f9fcff);padding:15px 17px}
+.shortcut{border-radius:13px;background:#fbfdff}.shortcut kbd{background:#eaf3ff;border-color:#cfe0f3;color:#164b8c}
+.tabs button{border-radius:999px}.tabs button.active{box-shadow:0 5px 14px #2878f044}
+.editor{border-radius:14px}.preview{border-radius:14px}
+.tutorial-card,.news-card{border-radius:18px;box-shadow:0 10px 26px #173c6810}
+.news-card{background:linear-gradient(145deg,#fff,#f8fbff)}
+.certificate{border-radius:18px;background:linear-gradient(135deg,#fff,#edf6ff 65%,#e8fbff);border-color:#2878c8;box-shadow:0 15px 35px #1c568c18}
+.footer{color:#77879c}
+@media(max-width:520px){.topbar{padding:16px 14px}.hero{padding:23px 20px;border-radius:21px}.container{padding-top:20px}.feature{min-height:175px;padding:15px}.feature .emoji{width:48px;height:48px;border-radius:15px}.nav{padding-left:9px;padding-right:9px}.nav button{padding:9px 14px}}
+
+
+.certificate-home-card{border:2px solid #9fc9f4;background:linear-gradient(135deg,#fff 0%,#edf6ff 100%);position:relative}
+.certificate-home-card .emoji{font-size:38px}
+.certificate-home-card .tag{display:inline-block;margin-top:12px}
+.certificate-home-card:focus-visible{outline:3px solid #2878f0;outline-offset:3px}
+
+
+/* ANIME COMPUTER THEME */
+:root{--blue:#5267e8;--deep:#29245f;--sky:#f0edff;--ink:#252448;--muted:#777797;--line:#e2def7;--bg:#f8f6ff;--shadow:0 14px 34px rgba(72,58,145,.10)}
+body{background:radial-gradient(circle at 8% 12%,#d9e8ff 0,transparent 27%),radial-gradient(circle at 92% 28%,#f5dfff 0,transparent 26%),#f8f6ff;color:var(--ink)}
+.auth-wrap{background:radial-gradient(circle at 15% 18%,#ffbce955,transparent 25%),radial-gradient(circle at 85% 80%,#91dcff44,transparent 28%),linear-gradient(135deg,#211c59,#514fc1 54%,#328fca)}
+.auth-card{border-radius:30px;box-shadow:0 25px 70px #17134455;border:2px solid #ffffffcc}
+.auth-card:before{background:linear-gradient(90deg,#ff91d0,#8b8cff,#69d8ff)}
+.brand-mark{background:linear-gradient(145deg,#ffe4f5,#e4eaff);border-color:#e5d9ff}
+.topbar{background:linear-gradient(110deg,#211c59,#514fc1 58%,#258bbd);box-shadow:0 8px 24px #2b236522}
+.topbar:after{border-color:#ffffff30;box-shadow:0 0 0 28px #ffffff0b,0 0 0 58px #ffffff08}
+.top-brand .mark{background:linear-gradient(145deg,#ffffff30,#ffffff10);border:1px solid #ffffff55}
+.top-brand h1{letter-spacing:2px;text-shadow:0 2px 10px #11104455}
+.nav{background:#fffdfd;border-bottom:1px solid #e7def8;box-shadow:0 5px 18px #5142a010}
+.nav button{color:#625e85}
+.nav button.active,.nav button:hover{background:linear-gradient(135deg,#fce8f7,#e9edff);color:#514fc1}
+.container{padding-top:28px}
+.hero{background:linear-gradient(115deg,#30266f 0%,#554cc5 55%,#258fbd 100%);border:2px solid #ffffffa8;border-radius:30px;box-shadow:0 20px 45px #453b9a30;padding:34px;min-height:220px}
+.hero:before{width:270px;height:270px;right:12%;top:-175px;border:1px solid #ffffff55;box-shadow:0 0 0 25px #ffffff10,0 0 0 55px #ffffff08}
+.hero:after{width:170px;height:170px;right:-55px;bottom:-105px;background:#ffb4e533}
+.hero h2{color:#fff;text-shadow:0 3px 14px #15104455}.hero p{color:#f0edff}.hero .eyebrow{color:#ffd4f2}
+.hero-art{display:flex;position:relative;min-height:150px;align-items:center;justify-content:center;flex-direction:column;filter:drop-shadow(0 12px 14px #160f4b55)}
+.anime-character{display:grid;place-items:center;width:128px;height:128px;border-radius:38% 62% 54% 46%/48% 40% 60% 52%;font-size:78px;background:linear-gradient(145deg,#ffe4f5,#dceaff);border:4px solid #ffffffaa;box-shadow:0 0 0 9px #ffffff18,0 12px 28px #17104444;animation:animeFloat 3.5s ease-in-out infinite}
+.anime-caption{font-size:9px;letter-spacing:1.5px;font-weight:900;color:#fff;margin-top:12px;text-align:center}
+.anime-orbit{position:absolute;top:5px;right:15%;font-size:30px;color:#ffe18b;text-shadow:0 0 12px #fff}
+.anime-orbit-two{top:auto;right:auto;left:13%;bottom:35px;color:#ffc4eb;font-size:27px}
+@keyframes animeFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.section-head h2{color:#302b69}
+.card,.panel{border:1px solid #e3def6;border-radius:22px;box-shadow:0 12px 30px rgba(72,58,145,.08)}
+.feature{background:linear-gradient(145deg,#fff 0%,#fbfaff 100%);min-height:185px}
+.feature:before{background:linear-gradient(#ff8bcf,#777cff,#63d7ed)}
+.feature:hover{border-color:#b9a9f3;box-shadow:0 18px 36px rgba(93,72,174,.16)}
+.feature .emoji{background:linear-gradient(145deg,#ffeafa,#e9edff);border:1px solid #eee2ff}
+.feature h3{color:#302b69}
+.panel{background:linear-gradient(145deg,#fff,#fbf9ff)}
+.lesson{border-color:#e7e1f7}.lesson summary{background:linear-gradient(90deg,#f7eefe,#f1f3ff);color:#383273}
+.shortcut{background:#fff;border-color:#e7e1f7}.shortcut kbd{background:#f0edff;border-color:#dcd5fa;color:#423b91}
+.tabs button.active{background:#554fc4;border-color:#554fc4;box-shadow:0 5px 14px #554fc444}
+.primary{background:linear-gradient(110deg,#6259e2,#358ecb)}.primary:hover{background:linear-gradient(110deg,#4940bd,#2478b2)}
+.secondary,.tag{background:#f0edff;color:#443d99}
+.certificate{border-color:#6659cb;background:linear-gradient(135deg,#fff,#f4edff 60%,#e9f8ff);color:#302b69}
+.certificate h2{color:#39318d}.certificate .cert-kicker{color:#6459cf}.certificate .cert-course{color:#4c49a6}
+.news-card{background:linear-gradient(145deg,#fff,#fbf8ff);border-color:#e6def7}
+.footer{color:#777797}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero-art{display:flex;min-height:145px}}
+@media(max-width:520px){.hero{padding:23px 19px}.anime-character{width:100px;height:100px;font-size:62px}.anime-caption{font-size:8px}.anime-orbit{right:18%;top:0}.anime-orbit-two{left:17%;bottom:30px}.feature{min-height:175px}}
+
+
+/* FUTURISTIC ANIME COMPUTER POLISH — pure CSS, Acode-friendly */
+:root{--anime-pink:#ff78c8;--anime-cyan:#62e5f2;--anime-violet:#7567f5}
+body{background-image:radial-gradient(circle at 4% 16%,#b9d9ff75 0 2px,transparent 3px),radial-gradient(circle at 91% 11%,#ffc5ec75 0 3px,transparent 4px),radial-gradient(ellipse at 12% 8%,#dce9ff 0,transparent 28%),radial-gradient(ellipse at 90% 30%,#f5ddff 0,transparent 27%),linear-gradient(180deg,#faf8ff,#f4f7ff)}
+.auth-wrap{position:relative;overflow:hidden}
+.auth-wrap:before,.auth-wrap:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff35;border-radius:35%;transform:rotate(35deg);pointer-events:none}
+.auth-wrap:before{left:-95px;top:8%;box-shadow:0 0 0 22px #ffffff0a,0 0 0 46px #ffffff08}
+.auth-wrap:after{right:-110px;bottom:4%;box-shadow:0 0 0 22px #ffffff0a,0 0 0 46px #ffffff08}
+.auth-card{position:relative;z-index:1;backdrop-filter:blur(8px)}
+.brand-mark{box-shadow:0 8px 22px #514fc122}
+.topbar{position:relative;overflow:hidden}
+.topbar:before{content:"✦  ·  ｡ﾟ  ✧  ·  ⌁  ·  ✦";position:absolute;right:4%;top:12px;color:#ffffff55;font-size:20px;letter-spacing:12px;pointer-events:none}
+.hero{position:relative;overflow:hidden}
+.hero-art{z-index:1}
+.anime-character{position:relative}
+.anime-character:after{content:"✦";position:absolute;right:-13px;top:-12px;color:#fff3a8;font-size:26px;text-shadow:0 0 12px #fff}
+.feature{isolation:isolate}
+.feature:after{content:"";position:absolute;right:-28px;bottom:-42px;width:100px;height:100px;border:1px solid #a99bf333;border-radius:50%;box-shadow:0 0 0 12px #a99bf30a,0 0 0 25px #a99bf308;z-index:-1}
+.primary{box-shadow:0 7px 18px #554fc433}
+.nav button{transition:background .2s ease,color .2s ease,transform .2s ease}
+.nav button:active,.feature:active{transform:scale(.98)}
+.certificate{position:relative;overflow:hidden}
+.certificate:before,.certificate:after{content:"✦";position:absolute;color:#8a7ce0;font-size:25px;opacity:.65}
+.certificate:before{left:18px;top:12px}.certificate:after{right:18px;bottom:12px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* TECHBUDDY • FUTURISTIC ANIME ACADEMY DETAILS */
+.academy-chip{display:inline-block;margin-top:10px;padding:5px 11px;border-radius:999px;background:linear-gradient(90deg,#ffe4f5,#e5e8ff,#dffaff);color:#5545a9;font-size:10px;font-weight:900;letter-spacing:1.5px}
+.brand h1{font-size:clamp(22px,5vw,29px);letter-spacing:.5px;background:linear-gradient(90deg,#30266f,#6259df,#168eb7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-mark{font-size:35px!important;animation:robotBob 3s ease-in-out infinite}
+.hero{background:linear-gradient(118deg,#21184f 0%,#4b3eaa 48%,#157fae 100%)}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.hero-pills span{padding:6px 12px;border-radius:999px;background:#ffffff20;border:1px solid #ffffff50;color:#fff;font-size:12px;font-weight:800}
+.top-brand h1{font-size:clamp(17px,3vw,23px)}
+@keyframes robotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+
+/* FUTURISTIC ANIME ACADEMY REDESIGN */
+:root{--blue:#4778ff;--deep:#21175d;--sky:#e9eaff;--ink:#211d45;--muted:#77749a;--line:#e3def8;--bg:#f7f5ff;--anime-pink:#ff72c6;--anime-cyan:#57e3f4;--anime-violet:#8667ff;--shadow:0 16px 40px #33216b16}
+body{background:radial-gradient(circle at 8% 12%,#c5c1ff66 0 2px,transparent 3px),radial-gradient(circle at 92% 24%,#ffbce966 0 3px,transparent 4px),linear-gradient(145deg,#fbfaff,#f0f4ff 55%,#fff2fb);color:var(--ink)}
+.auth-wrap{background:radial-gradient(circle at 15% 15%,#5de8ff44,transparent 25%),radial-gradient(circle at 85% 85%,#ff72c644,transparent 28%),linear-gradient(135deg,#17134c,#4432a1 52%,#087eaa)}
+.auth-card{border:1px solid #ffffffb8;border-radius:28px;box-shadow:0 25px 70px #09072c66;background:#ffffffed}
+.brand-mark{background:linear-gradient(135deg,#e4faff,#f5e5ff);border:1px solid #d9d2ff;box-shadow:0 0 25px #7f6dff30}
+.brand h1{background:linear-gradient(90deg,#33207d,#6c55ec,#008fae);-webkit-background-clip:text;background-clip:text;color:transparent}
+.primary{background:linear-gradient(100deg,#6555ef,#397eea 58%,#09a9c3);box-shadow:0 8px 22px #6154e944;transition:transform .2s,filter .2s}.primary:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.topbar{background:linear-gradient(105deg,#19154d,#5140b5 55%,#087e9f);box-shadow:0 8px 28px #21175d26}.topbar:after{content:'✦  ⌁  ✧  ◇  ✦';position:absolute;right:18px;bottom:7px;color:#ffffff42;letter-spacing:12px;pointer-events:none}
+.nav{background:#ffffffdf;backdrop-filter:blur(12px);border-bottom:1px solid #e4ddff}.nav button{color:#5d5882}.nav button.active,.nav button:hover{color:#6250df;border-bottom-color:#ff72c6;background:linear-gradient(0deg,#f5eaff,transparent)}
+.hero{background:linear-gradient(120deg,#21175d,#5944c5 53%,#087e9f);border:1px solid #7564e9;border-radius:25px;box-shadow:0 18px 40px #30217b28}.hero h2{color:#fff}.hero p{color:#e4eaff}.eyebrow{color:#a7f5ff}.hero-art{filter:drop-shadow(0 0 18px #a4f5ff66)}
+.card,.panel,.news-card{border-color:#e5defa;box-shadow:0 12px 30px #39267b10}.feature{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(145deg,#fff,#f7f5ff)}.feature:hover{transform:translateY(-5px);border-color:#a99aff;box-shadow:0 18px 35px #6652cb22}.feature .emoji{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:17px;background:linear-gradient(135deg,#e1faff,#f4e5ff);font-size:30px}.tag{background:linear-gradient(90deg,#eee8ff,#ddfaff);color:#5142b1}
+.lesson summary{background:linear-gradient(90deg,#f4f0ff,#effaff);color:#392b91}.tabs button.active{background:linear-gradient(90deg,#6855ec,#238fd0);border-color:transparent}.certificate{border-color:#6755d9;background:linear-gradient(135deg,#fff,#f1efff 55%,#e9fbff);box-shadow:0 12px 35px #4430a51c}
+.dashboard-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.stat-card{padding:17px;border:1px solid #e3def8;border-radius:16px;background:linear-gradient(135deg,#fff,#f3f0ff)}.stat-card strong{display:block;font-size:26px;color:#5142c4}.stat-card span{font-size:12px;color:var(--muted);font-weight:700}.dash-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.dash-quick button{border:1px solid #e2dcfa;background:linear-gradient(135deg,#fff,#f2f8ff);border-radius:15px;padding:14px;text-align:left;color:#33266e;font-weight:750;transition:.2s}.dash-quick button:hover{transform:translateY(-3px);border-color:#9588ed;box-shadow:0 10px 22px #5544bd18}
+@media(max-width:650px){.dashboard-stats{grid-template-columns:1fr 1fr}.dash-quick{grid-template-columns:1fr 1fr}}
+
+
+/* TechBuddy computer illustration gallery */
+.computer-gallery{margin:25px 0 28px}.gallery-heading{margin-bottom:13px}.gallery-heading h2{margin:4px 0;color:#28215d;font-size:clamp(21px,3vw,27px)}.gallery-heading p{margin:0;color:var(--muted)}.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.gallery-tile{overflow:hidden;border:1px solid #dcd9fa;border-radius:19px;padding:15px;background:linear-gradient(145deg,#fff,#f1f0ff);box-shadow:0 12px 28px #5143a012;transition:transform .2s,box-shadow .2s}.gallery-tile:hover{transform:translateY(-4px);box-shadow:0 17px 32px #5143a022}.gallery-art{height:130px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;background:radial-gradient(circle at 50% 45%,#fff 0,#e9e7ff 55%,#d9f8ff 100%)}.gallery-art svg{width:min(100%,240px);height:130px;filter:drop-shadow(0 7px 9px #37317a22)}.gallery-tile h3{margin:5px 0;color:#302568}.gallery-tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.gallery-chip .gallery-art{background:radial-gradient(circle,#ffe4f8,#e8e3ff 70%)}.gallery-keyboard .gallery-art{background:radial-gradient(circle,#d8fbff,#e8e3ff 70%)}
+@media(max-width:700px){.gallery-grid{grid-template-columns:1fr 1fr}.gallery-tile:last-child{grid-column:1/-1}}
+@media(max-width:420px){.gallery-grid{grid-template-columns:1fr}.gallery-tile:last-child{grid-column:auto}}
+
+
+/* Visible account logout action */
+.top-actions{position:relative;z-index:2;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logout-btn{background:linear-gradient(135deg,#ff6b9d,#8b5cf6);border:1px solid #ffffff80;color:#fff;font-weight:800;padding:10px 16px;border-radius:12px;cursor:pointer;box-shadow:0 5px 16px #140d4533;transition:transform .2s,filter .2s}
+.logout-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.logout-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:520px){.top-actions{width:100%;justify-content:space-between}.logout-btn{padding:8px 12px}}
+
+/* Quiz Time */
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.quiz-options button{padding:16px;text-align:left;border:1px solid #cbd5e1;border-radius:16px;background:#f8fbff;color:#25204f;font-weight:750;cursor:pointer;min-height:58px}
+.quiz-options button:disabled{opacity:1;cursor:default}
+.quiz-options button.quiz-correct{border:2px solid #16a34a;background:#ecfdf3}
+.quiz-options button.quiz-wrong{border:2px solid #dc2626;background:#fff1f2}
+@media(max-width:560px){.quiz-options{grid-template-columns:1fr}}
+</style>
+
+<!-- Anime academy typography + visual polish -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--font-body:'Outfit','Trebuchet MS',system-ui,sans-serif;--font-display:'Orbitron','Arial Rounded MT Bold',system-ui,sans-serif}
+body{font-family:var(--font-body);letter-spacing:.08px;background:radial-gradient(circle at 8% 5%,#d8f5ff66,transparent 25%),radial-gradient(circle at 92% 18%,#f6d9ff66,transparent 24%),#f7f6ff}
+button,input,textarea,select{font-family:var(--font-body)}
+.top-brand h1,.brand h1,.hero h2,.section-head h2,.auth-card h2,.panel h3,.feature h3,.news-card h3,.tutorial-card h3{font-family:var(--font-display),var(--font-body);letter-spacing:-.35px}
+.top-brand h1,.brand h1{letter-spacing:1px}
+.eyebrow{font-family:var(--font-display);letter-spacing:1.4px}
+.nav button{font-family:var(--font-body);font-weight:700;letter-spacing:.15px;border-radius:11px 11px 0 0;transition:all .2s ease}
+.nav button.active{background:linear-gradient(180deg,#f4eaff,#ffffff);}
+.section-head h2{font-size:clamp(22px,3vw,29px);line-height:1.25}
+.hero h2{font-size:clamp(25px,4vw,37px);line-height:1.25}
+.feature h3{font-size:clamp(15px,2vw,18px);line-height:1.35}
+.feature{background:linear-gradient(145deg,#ffffff,#faf8ff);}
+.feature .emoji{box-shadow:0 5px 14px #6d61c414}
+.shortcut{font-family:var(--font-body);transition:transform .16s,border-color .16s,box-shadow .16s}
+.shortcut:hover{transform:translateY(-2px);border-color:#b9a7fa;box-shadow:0 8px 18px #6352bf12}
+.shortcut kbd{font-family:var(--font-display);font-size:10px;letter-spacing:.35px;border-radius:8px;box-shadow:inset 0 -1px 0 #b9b2df}
+input,textarea,select{font-family:var(--font-body)}
+.primary,.secondary,.danger,.success,.tabs button,.small-btn{font-weight:700;letter-spacing:.15px;transition:transform .16s,box-shadow .16s,filter .16s}
+.primary:hover,.secondary:hover,.tabs button:hover,.small-btn:hover{transform:translateY(-1px);filter:saturate(1.08)}
+.card,.panel,.news-card{backdrop-filter:blur(5px)}
+@media(max-width:520px){.section-head h2{font-size:21px}.shortcut kbd{font-size:9px}.top-brand h1{font-family:var(--font-display);font-size:18px!important}}
+</style>
+
+
+<style id="dashboard-clean-large">
+/* Larger, roomier dashboard after removing the statistics strip */
+#dashboardPage .container{max-width:1320px;padding-left:24px;padding-right:24px}
+#dashboardPage .hero{min-height:300px;padding:clamp(30px,5vw,56px);margin-bottom:28px}
+#dashboardPage .hero h2{font-size:clamp(32px,5vw,50px);line-height:1.18}
+#dashboardPage .hero p{font-size:clamp(16px,1.8vw,20px);line-height:1.65;max-width:780px}
+#dashboardPage .anime-character{font-size:clamp(76px,10vw,112px)}
+#dashboardPage .panel{padding:clamp(22px,3vw,32px);margin-bottom:22px}
+#dashboardPage .panel h3{font-size:clamp(22px,2.5vw,28px);margin-bottom:20px}
+#dashboardPage .dash-quick{gap:16px}
+#dashboardPage .dash-quick button{min-height:104px;padding:22px;font-size:clamp(16px,1.8vw,19px);line-height:1.6;border-radius:20px}
+#dashboardPage #recentLessonText{font-size:17px;line-height:1.7}
+@media(max-width:650px){#dashboardPage .container{padding-left:15px;padding-right:15px}#dashboardPage .hero{min-height:0;padding:26px 22px}#dashboardPage .dash-quick{grid-template-columns:1fr 1fr;gap:11px}#dashboardPage .dash-quick button{min-height:92px;padding:16px;font-size:15px}}
+</style>
+
+
+
+<style id="techbuddy-final-polish">
+  html{scroll-behavior:smooth}
+  button:disabled{opacity:.62;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+  button:focus-visible,a:focus-visible,[role="button"]:focus-visible,
+  input:focus-visible,textarea:focus-visible,select:focus-visible{
+    outline:3px solid #62cce9;outline-offset:3px
+  }
+  .nav{position:sticky;top:0;z-index:20}
+  .dashboard-stats{margin:18px 0 22px}
+  .stat-card{min-height:94px;display:flex;flex-direction:column;justify-content:center}
+  .stat-card strong{font-family:var(--font-display,var(--font-body));font-size:clamp(24px,4vw,32px)}
+  .dash-quick button{min-height:92px}
+  .lesson-content button{margin-top:10px}
+  .lesson-content button+button{margin-left:8px}
+  .feature:focus-visible,.gallery-tile:focus-visible{outline:3px solid #62cce9;outline-offset:3px}
+  @media(max-width:650px){
+    .nav{gap:4px}
+    .nav button{flex:0 0 auto;font-size:13px}
+    .dashboard-stats{gap:8px}
+    .stat-card{padding:13px;min-height:82px}
+    .stat-card span{font-size:10px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  }
+</style>
+
+
+<style id="techbuddy-fun-refresh">
+  :root{--fun-purple:#7356d8;--fun-cyan:#36bfd0;--fun-pink:#f18bb7;--fun-yellow:#ffd66b}
+  body{
+    background:radial-gradient(circle at 8% 18%,rgba(89,190,222,.13),transparent 24rem),
+      radial-gradient(circle at 92% 42%,rgba(139,111,225,.12),transparent 25rem),
+      linear-gradient(145deg,#f8fbff 0%,#f5f2ff 55%,#f1fbff 100%);
+  }
+  .topbar{background:linear-gradient(115deg,#102e66 0%,#245fc0 54%,#6650c7 100%);box-shadow:0 8px 28px rgba(29,55,112,.2)}
+  .top-brand .mark{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#ffffff30,#ffffff12);border:1px solid #ffffff45;box-shadow:0 5px 18px #071d4b30}
+  .nav{background:rgba(255,255,255,.92);border-bottom:1px solid #dce5f4;box-shadow:0 8px 22px rgba(35,62,110,.07);backdrop-filter:blur(14px)}
+  .nav button{border-radius:13px;transition:background .2s,transform .2s,color .2s}
+  .nav button:hover{background:#eef2ff;transform:translateY(-2px)}
+  #page-dashboard .hero{position:relative;overflow:hidden;background:linear-gradient(118deg,#153a7d 0%,#2768c9 54%,#7656ce 100%);border:1px solid #ffffff35;box-shadow:0 18px 42px rgba(48,73,154,.2)}
+  #page-dashboard .hero:before,#page-dashboard .hero:after{content:"";position:absolute;border:1px solid #ffffff27;border-radius:50%;pointer-events:none}
+  #page-dashboard .hero:before{width:230px;height:230px;right:10%;top:-145px}
+  #page-dashboard .hero:after{width:310px;height:310px;right:-95px;bottom:-235px}
+  #page-dashboard .hero h2{letter-spacing:-1.1px}
+  #page-dashboard .hero-pills span{border:1px solid #ffffff35;background:#ffffff1b;box-shadow:inset 0 1px #ffffff20}
+  #page-dashboard .hero-art .anime-character{display:inline-grid;place-items:center;width:150px;height:150px;border-radius:42px;background:linear-gradient(145deg,#ffffff35,#ffffff12);border:1px solid #ffffff50;box-shadow:0 18px 38px #0c245b35;animation:buddy-float 4s ease-in-out infinite}
+  @keyframes buddy-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+  .daily-challenge{display:flex;align-items:center;gap:18px;margin:0 0 24px;padding:22px 24px;border:1px solid #e3dcff;border-radius:22px;background:linear-gradient(110deg,#fff7e6 0%,#fff 45%,#f2f0ff 100%);box-shadow:0 12px 30px rgba(75,61,142,.08)}
+  .challenge-icon{flex:0 0 58px;width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#ffe49a,#ffca63);font-size:29px;box-shadow:0 7px 16px #e7ad4538}
+  .challenge-copy{flex:1;min-width:0}
+  .challenge-kicker{font-size:10px;font-weight:900;letter-spacing:1.5px;color:#7655c7}
+  .challenge-copy h3{margin:3px 0 2px;font-size:20px;color:#202c50}
+  .challenge-copy p{margin:0;color:#64718a;font-size:14px}
+  .challenge-button{flex:0 0 auto;border:0;border-radius:13px;padding:12px 18px;color:#fff;font-weight:800;background:linear-gradient(110deg,#5a59d6,#8a55cb);box-shadow:0 7px 16px #6755c43b;transition:transform .2s,box-shadow .2s}
+  .challenge-button:hover{transform:translateY(-3px);box-shadow:0 11px 22px #6755c455}
+  #page-dashboard .panel{border:1px solid rgba(218,226,244,.95);box-shadow:0 12px 30px rgba(43,63,113,.07);background:rgba(255,255,255,.9)}
+  #page-dashboard .dash-quick button{position:relative;overflow:hidden;text-align:left;border:1px solid #e0e6f3;background:linear-gradient(145deg,#fff 0%,#f4f8ff 100%);box-shadow:0 7px 18px rgba(38,65,119,.055);transition:transform .2s,border-color .2s,box-shadow .2s}
+  #page-dashboard .dash-quick button:after{content:"";position:absolute;width:78px;height:78px;border-radius:50%;right:-28px;bottom:-38px;background:rgba(111,94,211,.07);transition:transform .25s}
+  #page-dashboard .dash-quick button:hover{transform:translateY(-5px);border-color:#a9a0ee;box-shadow:0 14px 26px rgba(77,72,157,.13)}
+  #page-dashboard .dash-quick button:hover:after{transform:scale(1.8)}
+  .page:not(.hidden){animation:page-enter .28s ease both}
+  @keyframes page-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+  @media(max-width:650px){
+    .daily-challenge{align-items:flex-start;flex-wrap:wrap;padding:17px;gap:12px}
+    .challenge-icon{width:48px;height:48px;flex-basis:48px;font-size:24px;border-radius:15px}
+    .challenge-copy{flex:1 1 calc(100% - 65px)}
+    .challenge-copy h3{font-size:18px}.challenge-copy p{font-size:13px}
+    .challenge-button{width:100%;margin-top:2px}
+    #page-dashboard .hero-art .anime-character{width:100px;height:100px;border-radius:30px}
+  }
+  @media(prefers-reduced-motion:reduce){#page-dashboard .hero-art .anime-character{animation:none}.page:not(.hidden){animation:none}}
+</style>
+
+
+<style id="techbuddy-adventure-style">
+.adventure-zone{margin:24px 0;padding:clamp(18px,3vw,28px);border-radius:25px;color:#fff;background:linear-gradient(130deg,#142f68,#344fbb 55%,#784cc5);box-shadow:0 18px 40px #253b8628;position:relative;overflow:hidden}
+.adventure-zone:before{content:"✦";position:absolute;right:8%;top:4%;font-size:100px;color:#ffffff0d;pointer-events:none}
+.adventure-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative}
+.adventure-kicker{font-size:10px;font-weight:900;letter-spacing:1.8px;color:#a8f3ff}
+.adventure-heading h2{margin:7px 0;font-size:clamp(22px,4vw,30px)}
+.adventure-heading p{margin:0;color:#d9e5ff;font-size:14px}
+.xp-counter{min-width:88px;padding:12px 16px;text-align:center;border:1px solid #ffffff38;border-radius:17px;background:#ffffff18}
+.xp-counter span{display:block;font-size:9px;letter-spacing:1px;color:#c9eaff;font-weight:900}
+.xp-counter strong{font-size:28px;color:#ffe18b}
+.quest-progress{margin:22px 0 18px}
+.quest-progress>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#e0e8ff;margin-bottom:8px}
+.quest-progress strong{color:#fff}
+.quest-track{height:9px;border-radius:20px;background:#ffffff27;overflow:hidden}
+.quest-track span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#7ff0e2,#ffe28c);transition:width .35s}
+.quest-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.quest-card{min-width:0;padding:17px 15px;border-radius:19px;color:#243153;background:linear-gradient(150deg,#fff,#f2f5ff);border:1px solid #ffffffb0;box-shadow:0 8px 20px #101d5020;transition:transform .2s,box-shadow .2s}
+.quest-card:hover{transform:translateY(-5px);box-shadow:0 14px 26px #101d5038}
+.quest-number{font-size:9px;font-weight:900;letter-spacing:1.2px;color:#6d63bd}
+.quest-emoji{font-size:32px;margin:10px 0 5px}
+.quest-card h3{font-size:16px;margin:4px 0 7px}
+.quest-card p{font-size:12px;line-height:1.5;color:#63708c;min-height:54px;margin:0 0 13px}
+.quest-card button{width:100%;border:0;border-radius:11px;padding:10px 8px;color:white;font-size:12px;font-weight:800;background:linear-gradient(110deg,#3b68c9,#7955c8)}
+.quest-card button span{float:right}
+.quest-card small{display:block;margin-top:10px;color:#6b7190;font-size:10px;font-weight:800}
+.quest-card.quest-done{outline:2px solid #75d9bd}
+.quest-card.quest-done button{background:linear-gradient(110deg,#168b76,#36b89b)}
+.quest-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:15px;border-top:1px solid #ffffff30;font-size:12px;font-weight:800}
+#questBadges{display:flex;flex-wrap:wrap;gap:7px}
+#questBadges span{padding:7px 10px;border-radius:30px;font-size:10px;background:#ffffff1a;border:1px solid #ffffff30}
+#questBadges .earned-badge{background:#fff0b8;color:#5b4612;border-color:#ffe18b}
+@media(max-width:800px){.quest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.adventure-heading{align-items:flex-start}.quest-card{padding:14px 12px}.quest-card p{min-height:68px}.quest-footer{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.quest-card,.quest-track span{transition:none}}
+</style>
+
+<style>
+/* Types of Computers learning gallery */
+.computer-types{margin-top:30px;padding:22px;border:1px solid #d9e8ff;border-radius:20px;background:linear-gradient(145deg,#f3f8ff,#fbf8ff)}
+.types-heading{margin-bottom:17px}.types-heading h2{margin:4px 0 5px;color:#183b70}.types-heading p{margin:0;color:#62738b}
+.types-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.type-card{background:#fff;border:1px solid #dce7f5;border-radius:15px;padding:13px;box-shadow:0 5px 16px rgba(31,66,120,.07);transition:transform .2s,border-color .2s}
+.type-card:hover{transform:translateY(-4px);border-color:#8bbdf4}
+.type-picture{height:130px;display:grid;place-items:center;background:linear-gradient(135deg,#eaf5ff,#f1edff);border-radius:11px;margin-bottom:11px;overflow:hidden}
+.type-picture svg{width:100%;height:100%;max-width:220px}
+.type-card h3{font-size:16px;margin:4px 0 7px;color:#203c70}.type-card p{font-size:13px;line-height:1.55;color:#5b6b80;margin:0 0 10px}
+.type-use{display:block;padding:7px 9px;border-radius:8px;background:#edf6ff;color:#245b91;font-size:11px;font-weight:750}
+.types-note{margin:15px 0 0;padding:12px;border-radius:10px;background:#eaf8ff;color:#28547b;font-size:13px}
+@media(max-width:900px){.types-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.computer-types{padding:14px}.types-grid{gap:9px}.type-card{padding:9px}.type-picture{height:105px}.type-card h3{font-size:14px}.type-card p{font-size:12px}}
+</style>
+
+<style>
+.parts-heading{margin:28px 0 15px;padding-top:20px;border-top:1px solid #d9e8ff}.parts-heading h2{margin:4px 0 5px;color:#183b70}.parts-heading p{margin:0;color:#62738b}.part-icon{height:100px;display:grid;place-items:center;border-radius:11px;margin-bottom:11px;background:linear-gradient(135deg,#e7f5ff,#f2eaff);font-size:52px}.type-check{display:grid;gap:10px;padding:17px;border:1px solid #dce7f5;border-radius:14px;background:#fff}.type-check label{font-weight:750;color:#203c70}.type-check select{max-width:100%}.parts-answer{margin:0;font-weight:700;color:#245b91}.parts-grid .type-card{min-height:235px}
+@media(max-width:480px){.part-icon{height:85px;font-size:43px}.parts-grid .type-card{min-height:0}}
+</style>
+
+<style id="techbuddy-new-tools">
+.tool-intro{color:var(--muted);margin-top:-5px}.typing-prompt{padding:18px;border-radius:15px;background:linear-gradient(120deg,#f1edff,#e7faff);font-size:18px;font-weight:750;line-height:1.8;color:#302568}
+.tool-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.tool-stat{padding:13px;border:1px solid #e4def8;border-radius:13px;background:#fff;text-align:center}.tool-stat strong{display:block;font-size:25px;color:#594ac4}.tool-stat span{font-size:11px;color:var(--muted);font-weight:750}
+#typingInput{min-height:125px;resize:vertical}.dictionary-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}.dictionary-entry{padding:14px;border:1px solid #e4def8;border-radius:13px;background:#fff}.dictionary-entry h3{margin:0 0 5px;color:#443b9b}.dictionary-entry p{margin:0;color:#5e6880;font-size:14px}
+.part-icon{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff,#dfeaff 75%)}.part-icon svg{width:100%;height:100%;max-width:190px}.voice-btn{margin-top:11px;padding:8px 11px;border:1px solid #cfc8f3;border-radius:10px;background:#f2efff;color:#493d9e;font-weight:800;font-size:12px}.voice-btn:active{transform:scale(.97)}
+@media(max-width:520px){.dictionary-list{grid-template-columns:1fr}.tool-stats{gap:6px}.tool-stat{padding:10px 5px}.tool-stat strong{font-size:21px}}
+</style>
+</head>
+<body>
+
+<!-- AUTHENTICATION -->
+<section id="auth">
+  <div class="auth-wrap" id="loginView">
+    <div class="auth-card">
+      <div class="brand"><div class="brand-mark">💻</div><h1>TECHBUDDY</h1><p>Your Friendly Technology Guide</p><div class="academy-chip">✦ FUTURE TECH LEARNING ✦</div></div>
+      <h2>Welcome Back!</h2>
+      <form id="loginForm">
+        <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" placeholder="Enter your email" required autocomplete="username"></div>
+        <div class="field"><label for="loginPassword">Password</label><div class="password-row"><input id="loginPassword" type="password" placeholder="Enter your password" required autocomplete="current-password"><button class="small-btn" type="button" onclick="togglePassword('loginPassword',this)">Show</button></div></div>
+        <label class="remember"><input type="checkbox" id="rememberMe"> Remember me on this device</label>
+        <button class="primary full" type="submit">Log In</button>
+        <p class="message" id="loginMessage" role="alert"></p>
+      </form>
+      <p class="hint">Create an account with Sign Up. This school-project version stores account details in this browser only.</p>
+      <div class="auth-links"><a class="link" onclick="showAuth('forgotView')">Forgot Password?</a><span>New here? <a class="link" onclick="showAuth('signupView')">Sign Up</a></span></div>
+    </div>
+  </div>
+
+  <div class="auth-wrap hidden" id="signupView">
+    <div class="auth-card">
+      <div class="brand"><div class="brand-mark">🌟</div><h1>Join the Academy</h1><p>Create your free learning account</p></div>
+      <h2>Create Account</h2>
+      <form id="signupForm">
+        <div class="field"><label for="signupName">Full name</label><input id="signupName" required placeholder="Your full name"></div>
+        <div class="field"><label for="signupEmail">Email address</label><input id="signupEmail" type="email" required placeholder="you@example.com"></div>
+        <div class="field"><label for="signupPassword">Password</label><input id="signupPassword" type="password" minlength="8" required placeholder="At least 8 characters"></div>
+        <div class="field"><label for="signupConfirm">Confirm password</label><input id="signupConfirm" type="password" required placeholder="Type password again"></div>
+        <button class="primary full" type="submit">Create Account</button><p class="message" id="signupMessage" role="alert"></p>
+      </form>
+      <p class="auth-links">Already have an account? <a class="link" onclick="showAuth('loginView')">Back to Login</a></p>
+    </div>
+  </div>
+
+  <div class="auth-wrap hidden" id="forgotView">
+    <div class="auth-card">
+      <div class="brand"><div class="brand-mark">🔐</div><h1>Academy Access Recovery</h1><p>Recover access to your learning account</p></div>
+      <form id="forgotForm">
+        <div class="field"><label for="resetEmail">Registered email</label><input id="resetEmail" type="email" required placeholder="Enter your account email"></div>
+        <div class="field"><label for="resetPassword">New password</label><input id="resetPassword" type="password" minlength="8" required placeholder="At least 8 characters"></div>
+        <div class="field"><label for="resetConfirm">Confirm new password</label><input id="resetConfirm" type="password" required placeholder="Enter new password again"></div>
+        <button class="primary full" type="submit">Reset Password</button><p class="message" id="forgotMessage" role="alert"></p>
+      </form>
+      <p class="auth-links"><a class="link" onclick="showAuth('loginView')">← Back to Login</a></p>
+      <div class="notice">School-project demo: this reset form updates the password saved in this browser. It does not send an email or verify account ownership.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN WEBSITE -->
+<div id="app" class="hidden">
+  <header class="topbar">
+    <div class="top-brand"><span class="mark">💻</span><div><h1>TECHBUDDY</h1><p>Your Friendly Technology Guide</p></div></div>
+    <div class="top-actions"><span id="userGreeting">Hello!</span><button type="button" class="logout-btn" onclick="logout()" aria-label="Log out">↪ Log Out</button></div>
+  </header>
+  <nav class="nav" aria-label="Main navigation">
+    <button data-page="dashboard" onclick="navigate('dashboard',this)">🏠 Dashboard</button>
+    <button data-page="saved" onclick="navigate('saved',this)">🔖 Save Lesson</button>
+    <button data-page="help" onclick="navigate('help',this)">❔ Help Center</button>
+    <button data-page="about" onclick="navigate('about',this)">About Us</button>
+  </nav>
+
+  <main class="container">
+    <section id="page-dashboard" class="page hidden">
+      <div class="hero"><div><span class="eyebrow">✦ YOUR ACADEMY CONTROL ROOM ✦</span><h2 id="dashboardWelcome">Welcome, Student!</h2><p>Your next computer skill is only one lesson away. Continue learning, practice coding, and celebrate your progress.</p><div class="hero-pills"><span>🌟 Student Portal</span><span>⚡ Level Up</span><span>🚀 Create</span></div></div><div class="hero-art"><span class="anime-character">👩‍💻</span></div></div>
+      <section class="daily-challenge" aria-label="Daily learning challenge">
+        <div class="challenge-icon" aria-hidden="true">🎯</div>
+        <div class="challenge-copy"><span class="challenge-kicker">TODAY'S MINI CHALLENGE</span><h3>Ready to level up?</h3><p>Try a quick computer quiz and see how many questions you can answer correctly.</p></div>
+        <button type="button" class="challenge-button" onclick="navigate('quiz')">Start Quiz <span aria-hidden="true">→</span></button>
+      </section>
+
+
+      <div class="panel"><h3>⚡ Quick Access</h3><div class="dash-quick"><button onclick="navigate('learn')">📚<br>Learn Computer</button><button onclick="navigate('computerguide')">🖥️<br>Computer Guide</button><button onclick="navigate('tutorials')">🎓<br>Tutorials</button><button onclick="navigate('shortcuts')">⌨️<br>Keyboard Shortcuts</button><button onclick="navigate('codelab')">💻<br>Code Lab</button><button onclick="navigate('quiz')">🧠<br>Quiz Time</button><button onclick="navigate('certificate')">🏅<br>Certificate</button><button onclick="navigate('typing')">⌨️<br>Typing Speed</button><button onclick="navigate('dictionary')">📖<br>Tech Dictionary</button></div></div>
+      <div class="panel"><h3>🕘 Recently Opened</h3><p id="recentLessonText" class="muted">Your recently visited learning sections will appear here.</p></div>
+    </section>
+    <section id="page-computerguide" class="page hidden">
+      <div class="section-head"><div><h2>🖥️ Computer Guide</h2><p>Explore computer types and learn the definitions and uses of parts inside and outside a computer.</p></div></div>
+      <section class="computer-types" aria-labelledby="computerTypesTitle">
+        <div class="types-heading"><span class="eyebrow">✦ YOUR COMPUTER LEARNING GUIDE ✦</span><h2 id="computerTypesTitle">🖥️ Types of Computers</h2><p>Explore different computers, see what they look like, and learn what each one is used for.</p></div>
+        <div class="types-grid">
+          <article class="type-card"><div class="type-picture"><svg viewBox="0 0 240 150" role="img" aria-label="Desktop computer picture"><rect x="37" y="12" width="145" height="91" rx="8" fill="#182b55" stroke="#70dfff" stroke-width="5"/><rect x="47" y="22" width="125" height="71" rx="3" fill="#5b65d8"/><path d="M60 78l28-25 23 17 22-27 26 35" fill="none" stroke="#9ff8ff" stroke-width="5" stroke-linecap="round"/><path d="M95 104h30v13H95z" fill="#a8c9ed"/><path d="M78 119h65" stroke="#536c9c" stroke-width="7" stroke-linecap="round"/><rect x="188" y="69" width="13" height="48" rx="4" fill="#344a78"/><circle cx="194" cy="108" r="2" fill="#6fffd9"/><rect x="64" y="127" width="100" height="8" rx="4" fill="#8aa7d4"/></svg></div><h3>1. Desktop Computer</h3><p>A computer designed to stay on a desk. It usually has a separate monitor, keyboard, mouse, and system unit.</p><span class="type-use">Common use: offices, schools, and homes</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="type-picture"><svg viewBox="0 0 240 150" role="img" aria-label="Laptop computer picture"><rect x="54" y="12" width="132" height="103" rx="9" fill="#1c315c" stroke="#8ceaff" stroke-width="5"/><rect x="63" y="21" width="114" height="85" rx="4" fill="#4c55b8"/><path d="M78 87l24-26 18 16 24-32 18 39" fill="none" stroke="#a5fff3" stroke-width="5" stroke-linecap="round"/><path d="M35 119h170l-16 15H51z" fill="#a9c9ed" stroke="#526d9d" stroke-width="3"/><path d="M103 122h34" stroke="#667fa9" stroke-width="3" stroke-linecap="round"/></svg></div><h3>2. Laptop</h3><p>A portable computer with a built-in screen, keyboard, touchpad, and rechargeable battery.</p><span class="type-use">Common use: studying, work, and travel</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="type-picture"><svg viewBox="0 0 240 150" role="img" aria-label="Tablet computer picture"><rect x="76" y="5" width="88" height="140" rx="13" fill="#24335f" stroke="#9c9aff" stroke-width="5"/><rect x="84" y="16" width="72" height="116" rx="5" fill="#5b65d8"/><circle cx="120" cy="138" r="3" fill="#d7f9ff"/><rect x="94" y="32" width="52" height="35" rx="5" fill="#8ceeff"/><path d="M96 83h48M96 94h40M96 105h32" stroke="#e7faff" stroke-width="5" stroke-linecap="round"/></svg></div><h3>3. Tablet</h3><p>A thin, touchscreen computer that is operated mainly by tapping or using a digital pen.</p><span class="type-use">Common use: reading, drawing, and online classes</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="type-picture"><svg viewBox="0 0 240 150" role="img" aria-label="Smartphone picture"><rect x="88" y="4" width="64" height="142" rx="13" fill="#24335f" stroke="#83eaff" stroke-width="5"/><rect x="95" y="18" width="50" height="113" rx="5" fill="#5b65d8"/><rect x="103" y="32" width="34" height="28" rx="4" fill="#9af5ff"/><path d="M104 75h32M104 86h32M104 97h23" stroke="#e9fbff" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="138" r="3" fill="#d8faff"/></svg></div><h3>4. Smartphone</h3><p>A handheld computer that combines calling, messaging, internet access, apps, cameras, and many other features.</p><span class="type-use">Common use: communication and mobile apps</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="type-picture"><svg viewBox="0 0 240 150" role="img" aria-label="Server computer picture"><rect x="70" y="8" width="100" height="134" rx="8" fill="#24345e" stroke="#8eeaff" stroke-width="4"/><g fill="#405da0" stroke="#9bbaff" stroke-width="2"><rect x="81" y="19" width="78" height="32" rx="4"/><rect x="81" y="59" width="78" height="32" rx="4"/><rect x="81" y="99" width="78" height="32" rx="4"/></g><g fill="#75ffe3"><circle cx="93" cy="35" r="4"/><circle cx="93" cy="75" r="4"/><circle cx="93" cy="115" r="4"/></g><g stroke="#c8e7ff" stroke-width="3" stroke-linecap="round"><path d="M108 32h39M108 42h30M108 72h39M108 82h30M108 112h39M108 122h30"/></g></svg></div><h3>5. Server</h3><p>A computer that provides data, websites, files, or services to other computers over a network.</p><span class="type-use">Common use: websites, apps, and shared files</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="type-picture"><svg viewBox="0 0 240 150" role="img" aria-label="Mainframe computer picture"><rect x="51" y="10" width="138" height="130" rx="9" fill="#26345e" stroke="#b1a0ff" stroke-width="4"/><g fill="#405aa0" stroke="#a4caff" stroke-width="2"><rect x="63" y="21" width="114" height="27" rx="4"/><rect x="63" y="55" width="114" height="27" rx="4"/><rect x="63" y="89" width="114" height="27" rx="4"/></g><g fill="#7effe2"><circle cx="75" cy="34" r="4"/><circle cx="75" cy="68" r="4"/><circle cx="75" cy="102" r="4"/></g><g stroke="#d7e9ff" stroke-width="3"><path d="M88 31h74M88 65h74M88 99h74"/></g></svg></div><h3>6. Mainframe Computer</h3><p>A powerful large computer that can process huge amounts of data and support many users at the same time.</p><span class="type-use">Common use: banks, airlines, and large organizations</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="type-picture"><svg viewBox="0 0 240 150" role="img" aria-label="Supercomputer picture"><path d="M43 34h154v88H43z" fill="#24345e" stroke="#8ceaff" stroke-width="4"/><g fill="#4d62b6" stroke="#a5cfff" stroke-width="2"><rect x="55" y="46" width="38" height="63" rx="4"/><rect x="101" y="46" width="38" height="63" rx="4"/><rect x="147" y="46" width="38" height="63" rx="4"/></g><g fill="#7fffe5"><circle cx="74" cy="60" r="5"/><circle cx="120" cy="60" r="5"/><circle cx="166" cy="60" r="5"/></g><g stroke="#d8eaff" stroke-width="3"><path d="M64 78h20m-20 10h20m-20 10h20M110 78h20m-20 10h20m-20 10h20M156 78h20m-20 10h20m-20 10h20"/></g><path d="M32 127h176" stroke="#829ec8" stroke-width="7" stroke-linecap="round"/></svg></div><h3>7. Supercomputer</h3><p>An extremely powerful computer built to perform very complex calculations at very high speed.</p><span class="type-use">Common use: weather forecasts and scientific research</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="type-picture"><svg viewBox="0 0 240 150" role="img" aria-label="Embedded computer illustration"><rect x="73" y="25" width="94" height="96" rx="10" fill="#24345e" stroke="#9c9aff" stroke-width="4"/><rect x="91" y="43" width="58" height="58" rx="7" fill="#4d62b6" stroke="#83f1ff" stroke-width="3"/><path d="M101 58h38M101 70h38M101 82h28" stroke="#bafcff" stroke-width="4" stroke-linecap="round"/><g stroke="#8ceaff" stroke-width="4" stroke-linecap="round"><path d="M87 13v12m22-12v12m22-12v12m22-12v12M87 121v14m22-14v14m22-14v14m22-14v14M60 45h13m-13 22h13m-13 22h13m94-44h13m-13 22h13m-13 22h13"/></g></svg></div><h3>8. Embedded Computer</h3><p>A small computer built into another device to control a specific function or task.</p><span class="type-use">Common use: smart TVs, cars, and washing machines</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+        </div>
+        <p class="types-note">💡 Remember: computers can be grouped by their size, purpose, and processing power. Some devices, like smartphones, are computers too!</p>
+
+        <div class="parts-heading"><span class="eyebrow">✦ INSIDE THE MACHINE ✦</span><h2>🧩 Parts Inside a Computer</h2><p>These components are found inside the system unit. They work together to make the computer run.</p></div>
+        <div class="types-grid parts-grid">
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">🧠</text></svg></div><h3>1. CPU (Processor)</h3><p>The Central Processing Unit is often called the computer's brain. It processes instructions and performs calculations.</p><span class="type-use">Use: runs instructions and controls many computer operations</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">🧩</text></svg></div><h3>2. Motherboard</h3><p>The main circuit board that connects the CPU, memory, storage, and other components.</p><span class="type-use">Use: lets the parts communicate with one another</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">⚡</text></svg></div><h3>3. RAM</h3><p>Random Access Memory is temporary working memory. It holds information the computer is currently using.</p><span class="type-use">Use: helps programs run and switch tasks smoothly</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">💾</text></svg></div><h3>4. Storage (SSD / HDD)</h3><p>A storage drive keeps files, apps, photos, and the operating system even when the computer is turned off.</p><span class="type-use">Use: saves documents, pictures, games, and programs</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">🎮</text></svg></div><h3>5. Graphics Card (GPU)</h3><p>The Graphics Processing Unit creates and processes images, video, and visual effects.</p><span class="type-use">Use: supports gaming, video editing, and 3D graphics</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">🔌</text></svg></div><h3>6. Power Supply (PSU)</h3><p>The Power Supply Unit converts electricity from the outlet into the power the computer parts need.</p><span class="type-use">Use: supplies electrical power to internal components</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">🌬️</text></svg></div><h3>7. Cooling Fan / Heat Sink</h3><p>Cooling parts move heat away from components so they do not become too hot.</p><span class="type-use">Use: helps keep the computer at a safe operating temperature</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">📡</text></svg></div><h3>8. Network Adapter</h3><p>A component that allows a computer to connect to a network through Wi-Fi or an Ethernet cable.</p><span class="type-use">Use: connects to the internet and other devices</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+        </div>
+        <p class="types-note">🔍 Quick tip: RAM is temporary memory, while an SSD or HDD stores your files for later.</p>
+
+        <div class="parts-heading"><span class="eyebrow">✦ THE DEVICES YOU CAN SEE ✦</span><h2>🖱️ Parts Outside a Computer</h2><p>These are external devices, often called peripherals. They help users enter information, see results, and communicate with a computer.</p></div>
+        <div class="types-grid parts-grid">
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">🖥️</text></svg></div><h3>1. Monitor</h3><p>An output device with a screen that displays text, pictures, videos, and other information.</p><span class="type-use">Use: shows the computer's visual output</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">⌨️</text></svg></div><h3>2. Keyboard</h3><p>An input device with keys for typing letters, numbers, symbols, and commands.</p><span class="type-use">Use: enters text and gives commands</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">🖱️</text></svg></div><h3>3. Mouse</h3><p>A pointing input device used to move the pointer and select items on the screen.</p><span class="type-use">Use: clicks, selects, drags, and scrolls</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">🖨️</text></svg></div><h3>4. Printer</h3><p>An output device that produces a paper copy of digital documents or pictures.</p><span class="type-use">Use: prints assignments, photos, and reports</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">📷</text></svg></div><h3>5. Webcam</h3><p>A small camera that captures live images and video for the computer.</p><span class="type-use">Use: video calls, online classes, and recording</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">🎤</text></svg></div><h3>6. Microphone</h3><p>An input device that captures a person's voice or other sounds.</p><span class="type-use">Use: voice calls, recordings, and speech input</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">🔊</text></svg></div><h3>7. Speakers / Headphones</h3><p>Output devices that let users hear music, videos, alerts, and other sounds.</p><span class="type-use">Use: listen to audio and join online meetings</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">📄</text></svg></div><h3>8. Scanner</h3><p>An input device that converts paper documents or photos into digital files.</p><span class="type-use">Use: digitizes papers, pictures, and forms</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">🔌</text></svg></div><h3>9. USB Flash Drive</h3><p>A small portable storage device that connects to a USB port.</p><span class="type-use">Use: transfers and stores files</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+          <article class="type-card"><div class="part-icon"><svg viewBox="0 0 180 110" role="img" aria-label="Illustration of computer component"><defs><linearGradient id="partGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f2ff"/><stop offset="1" stop-color="#d9caff"/></linearGradient></defs><rect x="26" y="8" width="128" height="94" rx="18" fill="url(#partGrad)" stroke="#8879dc" stroke-width="3"/><path d="M12 30h14m-14 24h14m-14 24h14m128-48h14m-14 24h14m-14 24h14" stroke="#6e83d8" stroke-width="4" stroke-linecap="round"/><text x="90" y="75" text-anchor="middle" font-size="53">📽️</text></svg></div><h3>10. Projector</h3><p>An output device that displays a computer's screen on a large surface.</p><span class="type-use">Use: presentations, lessons, and meetings</span><button type="button" class="voice-btn" onclick="speakComputerCard(this)">🔊 Hear introduction</button></article>
+        </div>
+        <p class="types-note">💡 Remember: input devices send information to a computer (keyboard, mouse, microphone). Output devices show or play information from it (monitor, printer, speakers).</p>
+
+        <div class="parts-heading"><span class="eyebrow">✦ TEST YOUR KNOWLEDGE ✦</span><h2>🎯 Quick Check</h2><p>Can you remember what each part does?</p></div>
+        <div class="type-check"><label for="partsQuestion">Which component is known as the brain of the computer?</label><select id="partsQuestion" class="search-input"><option value="">Choose your answer</option><option>RAM</option><option>CPU</option><option>Monitor</option><option>Keyboard</option></select><button type="button" class="primary" onclick="checkPartsAnswer()">Check Answer</button><p id="partsAnswer" class="parts-answer" aria-live="polite"></p></div>
+      </section>
+    </section>
+    <section id="page-home" class="page">
+      <div class="hero"><div><span class="eyebrow">✦ TECHBUDDY • FUTURE TECH ✦</span><h2 id="welcomeTitle">Welcome to TechBuddy!</h2><p>Power up your skills with anime-inspired computer lessons, keyboard shortcuts, step-by-step tutorials, and your own coding playground. Your next level starts here!</p><div class="hero-pills"><span>⚡ Learn</span><span>💻 Create</span><span>🚀 Level Up</span></div></div><div class="hero-art"><span class="anime-orbit">✦</span><span class="anime-character">🤖</span><span class="anime-caption">TECHBUDDY • FUTURE TECH</span><span class="anime-orbit anime-orbit-two">✧</span></div></div>
+      <section class="computer-gallery" aria-label="Computer technology illustrations">
+        <div class="gallery-heading"><span class="eyebrow">✦ TECH WORLD ✦</span><h2>Explore the World of Computers</h2><p>Discover the devices and ideas behind modern technology.</p></div>
+        <div class="gallery-grid">
+          <article class="gallery-tile gallery-laptop" role="button" tabindex="0" onclick="openGalleryLesson(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGalleryLesson(2)}"><div class="gallery-art"><svg viewBox="0 0 240 150" role="img" aria-label="Laptop illustration"><rect x="48" y="15" width="144" height="94" rx="9" fill="#18264e" stroke="#80f4ff" stroke-width="4"/><rect x="57" y="24" width="126" height="76" rx="4" fill="#5d4bd1"/><path d="M73 83l28-27 19 15 25-30 25 42" fill="none" stroke="#7ff7ed" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 116h178l-14 15H45z" fill="#a9c8ff" stroke="#4b5bd0" stroke-width="3"/><circle cx="120" cy="117" r="2" fill="#344477"/></svg></div><h3>Computer Hardware</h3><p>Meet the physical parts that make a computer work.</p></article>
+          <article class="gallery-tile gallery-chip" role="button" tabindex="0" onclick="openGalleryLesson(7)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGalleryLesson(7)}"><div class="gallery-art"><svg viewBox="0 0 240 150" role="img" aria-label="Microchip illustration"><rect x="66" y="27" width="108" height="96" rx="15" fill="#31236f" stroke="#ff9fe8" stroke-width="4"/><rect x="84" y="45" width="72" height="60" rx="8" fill="#1a9bb9"/><path d="M96 62h48M96 75h48M96 88h30" stroke="#c8ffff" stroke-width="5" stroke-linecap="round"/><g stroke="#8cefff" stroke-width="5" stroke-linecap="round"><path d="M85 15v12m24-12v12m24-12v12m24-12v12M85 123v12m24-12v12m24-12v12m24-12v12M54 48H66m-12 24H66m-12 24H66m108-48h12m-12 24h12m-12 24h12"/></g></svg></div><h3>Inside the Technology</h3><p>Explore chips, software, and the logic behind digital devices.</p></article>
+          <article class="gallery-tile gallery-keyboard" role="button" tabindex="0" onclick="openGalleryLesson(8)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGalleryLesson(8)}"><div class="gallery-art"><svg viewBox="0 0 240 150" role="img" aria-label="Computer keyboard illustration"><rect x="27" y="35" width="186" height="82" rx="13" fill="#26346b" stroke="#9a8bff" stroke-width="4"/><g fill="#d8faff"><rect x="42" y="49" width="18" height="13" rx="3"/><rect x="65" y="49" width="18" height="13" rx="3"/><rect x="88" y="49" width="18" height="13" rx="3"/><rect x="111" y="49" width="18" height="13" rx="3"/><rect x="134" y="49" width="18" height="13" rx="3"/><rect x="157" y="49" width="18" height="13" rx="3"/><rect x="180" y="49" width="18" height="13" rx="3"/><rect x="42" y="69" width="23" height="13" rx="3"/><rect x="70" y="69" width="23" height="13" rx="3"/><rect x="98" y="69" width="23" height="13" rx="3"/><rect x="126" y="69" width="23" height="13" rx="3"/><rect x="154" y="69" width="44" height="13" rx="3"/><rect x="42" y="89" width="34" height="13" rx="3"/><rect x="81" y="89" width="78" height="13" rx="3"/><rect x="164" y="89" width="34" height="13" rx="3"/></g></svg></div><h3>Keyboard Skills</h3><p>Learn shortcuts and become more confident using your computer.</p></article>
+        </div>
+      </section>
+      <div class="section-head"><div><h2>Explore Your Learning Hub</h2><p>Choose a topic and start learning today.</p></div></div>
+      <div class="grid">
+        <article class="card feature" onclick="navigate('learn')"><div class="emoji">📚</div><h3>Learn Computer</h3><p>Understand computer basics, parts, software, and internet safety.</p></article>
+        <article class="card feature" onclick="navigate('shortcuts')"><div class="emoji">⌨️</div><h3>Keyboard Shortcuts</h3><p>Find useful Windows, browser, and file shortcuts.</p></article>
+        <article class="card feature" onclick="navigate('updates')"><div class="emoji">🌐</div><h3>Tech Updates</h3><p>Explore important technology topics and trends.</p></article>
+        <article class="card feature" onclick="navigate('tutorials')"><div class="emoji">🎓</div><h3>Tutorials</h3><p>Follow simple step-by-step computer guides.</p></article>
+        <article class="card feature" onclick="navigate('codelab')"><div class="emoji">👩‍💻</div><h3>Code Lab</h3><p>Write HTML, CSS, and JavaScript and run your code.</p></article>
+        <article class="card feature certificate-home-card" role="button" tabindex="0" onclick="navigate('certificate')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('certificate')}"><div class="emoji">🏅</div><h3>Certificate</h3><p>Create your personalized TechBuddy learning certificate and print it or save it as a PDF.</p><span class="tag">Create certificate →</span></article>
+      </div>
+    </section>
+
+    <section id="page-learn" class="page hidden">
+      <div class="section-head"><div><span class="eyebrow">Beginner lessons</span><h2>📚 Learn Computer</h2><p>Open each lesson to read simple explanations and examples.</p></div></div>
+      <input class="search-input" id="lessonSearch" placeholder="Search computer lessons..." oninput="filterLessons()">
+      <div class="lesson-list" id="lessonList"></div>
+
+    </section>
+
+    <section id="page-shortcuts" class="page hidden">
+      <div class="section-head"><div><span class="eyebrow">Quick reference</span><h2>⌨️ Keyboard Shortcuts</h2><p>Search and browse useful keyboard combinations. Most listed shortcuts are for Windows desktop apps.</p></div></div>
+      <div class="shortcut-tools"><input class="search-input" id="shortcutSearch" placeholder="Search shortcut or action..." oninput="renderShortcuts()"></div>
+      <div class="tabs" id="shortcutTabs"></div>
+      <div class="shortcut-grid" id="shortcutList"></div>
+    </section>
+
+    <section id="page-codelab" class="page hidden">
+      <div class="section-head"><div><span class="eyebrow">Practice programming</span><h2>💻 TechBuddy Code Lab</h2><p>Edit the examples, then tap Run Code to see your website preview.</p></div></div>
+      <div class="panel">
+        <label for="exampleSelect"><b>Choose a beginner example</b></label>
+        <select id="exampleSelect" class="search-input" onchange="loadExample()" style="margin-top:7px">
+          <option value="hello">Hello World</option><option value="profile">Personal Profile</option><option value="calculator">Simple Calculator</option><option value="color">Color Changing Button</option><option value="form">Simple Registration Form</option><option value="website">Basic Website Design</option>
+        </select>
+      </div>
+      <div class="editor-grid">
+        <div class="editor-wrap"><label for="htmlCode">HTML</label><textarea class="editor" id="htmlCode" spellcheck="false"></textarea></div>
+        <div class="editor-wrap"><label for="cssCode">CSS</label><textarea class="editor" id="cssCode" spellcheck="false"></textarea></div>
+        <div class="editor-wrap"><label for="jsCode">JavaScript</label><textarea class="editor" id="jsCode" spellcheck="false"></textarea></div>
+      </div>
+      <div class="code-actions"><button class="primary" onclick="runCode()">▶ Run Code</button><button class="secondary" onclick="clearCode()">Clear Code</button><button class="secondary" onclick="resetExample()">Reset Example</button></div>
+      <div class="panel"><h3>Live Preview</h3><iframe class="preview" id="codePreview" title="Your code preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe><p class="hint">Your code runs inside a sandboxed preview. The preview does not have access to your files or account data.</p></div>
+    </section>
+
+    <section id="page-tutorials" class="page hidden">
+      <div class="section-head"><div><span class="eyebrow">Step-by-step guides</span><h2>🎓 Tutorials</h2><p>Practical guides written for beginners.</p></div></div>
+      <div class="tutorial-list" id="tutorialList"></div>
+    </section>
+
+    <section id="page-updates" class="page hidden">
+      <div class="section-head"><div><span class="eyebrow">Technology knowledge</span><h2>🌐 Tech Updates</h2><p>Learn about technology fields and developments. These are educational topic summaries, not live news headlines.</p></div></div>
+      <div class="notice">For the latest news, check trusted technology news websites. This offline-friendly page does not claim to provide live updates.</div>
+      <div class="news-grid" id="newsGrid"></div>
+    </section>
+
+    <section id="page-certificate" class="page hidden">
+      <div class="section-head"><div><span class="eyebrow">Celebrate your learning</span><h2>🏅 TechBuddy Certificate</h2><p>Enter your name and choose a learning topic to create a printable certificate.</p></div></div>
+      <div class="panel no-print">
+        <label for="certificateName">Learner name</label>
+        <input id="certificateName" class="search-input" type="text" placeholder="Enter your full name" maxlength="70" style="width:100%;margin:7px 0 14px">
+        <label for="certificateCourse">Learning topic</label>
+        <select id="certificateCourse" class="search-input" style="width:100%;margin:7px 0 14px">
+          <option value="Computer Basics">Computer Basics</option>
+          <option value="Keyboard Shortcuts">Keyboard Shortcuts</option>
+          <option value="Computer Tutorials">Computer Tutorials</option>
+          <option value="Introduction to Coding">Introduction to Coding</option>
+          <option value="Technology Learning">Technology Learning</option>
+        </select>
+        <div class="code-actions certificate-actions"><button class="primary" onclick="generateCertificate()">Create Certificate</button><button class="secondary" onclick="printCertificate()" id="printCertificateButton" disabled>Print / Save as PDF</button></div>
+        <p class="hint">This is a self-generated learning certificate for your personal or school-project use. It is not an accredited qualification or proof of independently verified course completion.</p>
+        <p id="certificateMessage" class="muted" role="status"></p>
+      </div>
+      <div id="certificatePrint" class="certificate hidden">
+        <div class="cert-kicker">TECHBUDDY • YOUR FRIENDLY TECHNOLOGY GUIDE</div>
+        <div style="font-size:42px;margin:12px">🏅</div>
+        <h2>Certificate of Learning</h2>
+        <p>This certificate is proudly presented to</p>
+        <div class="cert-name" id="certificateDisplayName">Learner Name</div>
+        <p>for participating in the TechBuddy learning activity on</p>
+        <p class="cert-course" id="certificateDisplayCourse">Computer Basics</p>
+        <p>Keep learning, exploring, and creating!</p>
+        <div class="cert-footer"><span>TECHBUDDY</span><span id="certificateDisplayDate">Date</span></div>
+      </div>
+    </section>
+
+    <section id="page-quiz" class="page hidden">
+      <div class="section-head"><div><span class="eyebrow">Test what you know</span><h2>🧠 Quiz Time</h2><p>Answer 30 computer questions, learn from the feedback, and check your final score.</p></div></div>
+      <div class="panel" style="max-width:760px">
+        <div id="quizProgress" class="muted" style="font-weight:800;margin-bottom:12px">Question 1 of 30</div>
+        <h3 id="quizQuestion" style="line-height:1.5">What does CPU stand for?</h3>
+        <div id="quizOptions" class="quiz-options">
+          <button type="button" onclick="answerQuiz(0)">Central Processing Unit</button>
+          <button type="button" onclick="answerQuiz(1)">Computer Personal Unit</button>
+          <button type="button" onclick="answerQuiz(2)">Central Program Utility</button>
+          <button type="button" onclick="answerQuiz(3)">Control Processing User</button>
+        </div>
+        <p id="quizFeedback" class="muted" role="status" aria-live="polite"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button id="quizNextBtn" class="primary" type="button" onclick="nextQuizQuestion()" disabled>Next Question</button>
+          <button id="quizRestartBtn" class="secondary" type="button" onclick="restartQuiz()" style="display:none">Try Again</button>
+        </div>
+        <p id="quizResult" style="font-weight:800;font-size:1.15rem;margin-top:14px" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="page-typing" class="page hidden">
+      <div class="section-head"><div><span class="eyebrow">✦ SKILL TRAINING ✦</span><h2>⌨️ Typing Speed Challenge</h2><p>Type the sentence below as quickly and accurately as you can.</p></div></div>
+      <div class="panel">
+        <div class="typing-prompt" id="typingPrompt">Technology helps us learn, create, communicate, and explore new ideas every day.</div>
+        <div class="tool-stats"><div class="tool-stat"><strong id="typingTime">0s</strong><span>TIME</span></div><div class="tool-stat"><strong id="typingWpm">0</strong><span>WORDS / MIN</span></div><div class="tool-stat"><strong id="typingAccuracy">100%</strong><span>ACCURACY</span></div></div>
+        <label for="typingInput"><b>Start typing here:</b></label>
+        <textarea id="typingInput" class="editor" style="height:130px;background:#fff;color:#252448;border-color:#dcd5f3" placeholder="Your typing starts when you enter the first character..."></textarea>
+        <div class="code-actions"><button class="primary" type="button" onclick="finishTyping()">Finish Challenge</button><button class="secondary" type="button" onclick="resetTyping()">Try Again</button></div>
+        <p id="typingResult" class="muted" role="status">Tip: Accuracy matters as much as speed. You can retry to improve your result!</p>
+      </div>
+    </section>
+    <section id="page-dictionary" class="page hidden">
+      <div class="section-head"><div><span class="eyebrow">✦ WORD POWER ✦</span><h2>📖 Tech Dictionary</h2><p>Search simple meanings of common computer and technology terms.</p></div></div>
+      <div class="panel"><input id="dictionarySearch" class="search-input" type="search" placeholder="Search a word, e.g. CPU, internet, HTML..." oninput="renderDictionary()"><div id="dictionaryList" class="dictionary-list"></div><p id="dictionaryEmpty" class="empty hidden">No matching words found. Try another search.</p></div>
+    </section>
+    <section id="page-profile" class="page hidden">
+      <div class="section-head"><div><span class="eyebrow">Your account</span><h2>👤 My Profile</h2><p>View and update your TechBuddy learner profile.</p></div></div>
+      <div class="panel" style="max-width:650px">
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:20px">
+          <img id="profilePhotoPreview" alt="Profile photo preview" src="" style="width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid #dbeafe;background:#f1f5ff;display:none">
+          <div id="profilePhotoFallback" style="width:112px;height:112px;border-radius:50%;display:grid;place-items:center;font-size:54px;background:linear-gradient(135deg,#e8ddff,#d8f5ff);border:4px solid #dbeafe">👩‍💻</div>
+          <div><label for="profilePhotoInput" style="display:block;font-weight:750;margin-bottom:8px">Profile picture</label>
+            <input id="profilePhotoInput" type="file" accept="image/*" onchange="uploadProfilePhoto(event)" style="max-width:100%;margin-bottom:7px">
+            <p class="hint" style="margin:0">Choose a photo from your device (JPG, PNG, or another image format).</p>
+          </div>
+        </div>
+        <div class="field"><label for="profileName">Your name</label><input id="profileName" type="text" maxlength="60" placeholder="Enter your name"></div>
+        <div class="field"><label for="profileEmail">Email address</label><input id="profileEmail" type="email" readonly></div>
+        <button class="primary" onclick="saveProfile()">Save Profile</button>
+        <p id="profileMessage" class="muted" role="status"></p>
+      </div>
+    </section>
+
+    <section id="page-saved" class="page hidden">
+      <div class="section-head"><div><span class="eyebrow">Your study list</span><h2>🔖 Saved Lessons</h2><p>Keep lessons here so you can find them again later.</p></div></div>
+      <div id="savedLessonList" class="lesson-list"></div>
+    </section>
+
+    <section id="page-help" class="page hidden">
+      <div class="section-head"><div><span class="eyebrow">We can help</span><h2>❔ Help Center</h2><p>Quick answers for using TechBuddy.</p></div></div>
+      <div class="panel">
+        <h3>How do I save a lesson?</h3><p>Open Learn Computer and tap the Save Lesson button under a lesson. Find it later in the Save Lesson tab.</p>
+        <h3>How do I create a certificate?</h3><p>Return to Home, open the Certificate card, enter your name, choose a topic, then tap Create Certificate.</p>
+        <h3>Why is my account not available on another device?</h3><p>This is a browser-based school-project demo. Account and saved lesson data are stored on this device and browser only.</p>
+        <button class="secondary" onclick="navigate('home')">Back to Home</button>
+      </div>
+    </section>
+
+    <section id="page-about" class="page hidden">
+      <div class="hero"><div><span class="eyebrow">About our project</span><h2>Learn. Explore. Create with TechBuddy!</h2><p>TechBuddy is an educational website designed to make computer learning simple, useful, and enjoyable.</p></div><div class="hero-art">💙</div></div>
+      <div class="about-grid">
+        <div class="card"><h3>🎯 Mission</h3><p>To help students and beginners learn computer skills through simple, understandable, and interactive lessons.</p></div>
+        <div class="card"><h3>🚀 Vision</h3><p>To become a helpful educational platform that makes technology learning easier for everyone.</p></div>
+        <div class="card"><h3>🌟 Goals</h3><ul><li>Improve computer knowledge.</li><li>Teach basic programming.</li><li>Explain modern technology.</li><li>Encourage digital creativity.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">© 2026 TECHBUDDY · Your Friendly Technology Guide · Learn. Explore. Create.</footer>
+</div>
+
+<script>
+"use strict";
+
+/* ---------------- ACCOUNT STORAGE ----------------
+   This is a front-end school-project demonstration only.
+   Do not use real passwords or sensitive personal information.
+--------------------------------------------------- */
+const STORAGE_KEY = "techbuddy_accounts_v1";
+const SESSION_KEY = "techbuddy_current_user";
+
+function getAccounts(){
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+  catch(e){ return {}; }
+}
+function saveAccounts(accounts){ localStorage.setItem(STORAGE_KEY, JSON.stringify(accounts)); }
+// Remove the old built-in demo account, if an earlier version created it.
+// Accounts created by users through Sign Up are kept.
+function removeOldDemoAccount(){
+  const accounts = getAccounts();
+  const oldDemo = accounts["student@gmail.com"];
+  if(oldDemo && oldDemo.name === "TechBuddy Student" && oldDemo.password === "TechBuddy2026"){
+    delete accounts["student@gmail.com"];
+    saveAccounts(accounts);
+  }
+}
+removeOldDemoAccount();
+
+// No built-in or demo login is included. New learners create an account with Sign Up.
+
+function showAuth(view){
+  ["loginView","signupView","forgotView"].forEach(id=>{
+    document.getElementById(id).classList.toggle("hidden", id !== view);
+  });
+}
+function togglePassword(id,button){
+  const input = document.getElementById(id);
+  input.type = input.type === "password" ? "text" : "password";
+  button.textContent = input.type === "password" ? "Show" : "Hide";
+}
+function startSession(email,remember){
+  const accounts = getAccounts();
+  const user = accounts[email];
+  if(!user) return;
+  const session = JSON.stringify({email:email,name:user.name});
+  if(remember){
+    localStorage.setItem(SESSION_KEY,session);
+    sessionStorage.removeItem(SESSION_KEY);
+  }else{
+    localStorage.removeItem(SESSION_KEY);
+    sessionStorage.setItem(SESSION_KEY,session);
+  }
+  document.getElementById("auth").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("userGreeting").textContent = "Hello, " + user.name + "!";
+  document.getElementById("welcomeTitle").textContent = "Welcome to TechBuddy, " + user.name + "!";
+  document.getElementById("dashboardWelcome").textContent = "Welcome back, " + user.name + "!";
+  updateDashboard();
+  navigate("dashboard");
+}
+document.getElementById("loginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password = document.getElementById("loginPassword").value;
+  const accounts = getAccounts();
+  const account = accounts[email];
+  if(account && account.password === password){
+    document.getElementById("loginMessage").textContent = "";
+    startSession(email,document.getElementById("rememberMe").checked);
+  }else{
+    document.getElementById("loginMessage").textContent = "Incorrect email or password. Please try again.";
+  }
+});
+document.getElementById("signupForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+  const password = document.getElementById("signupPassword").value;
+  const confirm = document.getElementById("signupConfirm").value;
+  const msg = document.getElementById("signupMessage");
+  const accounts = getAccounts();
+  if(name.length < 2){msg.textContent="Please enter your full name.";return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent="Please enter a valid email address.";return;}
+  if(password.length < 8){msg.textContent="Use a password with at least 8 characters.";return;}
+  if(password !== confirm){msg.textContent="Passwords do not match.";return;}
+  if(accounts[email]){msg.textContent="This email is already registered. Please log in.";return;}
+  accounts[email] = {name:name,password:password};
+  saveAccounts(accounts);
+  this.reset();
+  alert("Account created successfully! You can now log in.");
+  showAuth("loginView");
+  document.getElementById("loginEmail").value = email;
+});
+document.getElementById("forgotForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const email = document.getElementById("resetEmail").value.trim().toLowerCase();
+  const password = document.getElementById("resetPassword").value;
+  const confirm = document.getElementById("resetConfirm").value;
+  const msg = document.getElementById("forgotMessage");
+  const accounts = getAccounts();
+  if(!accounts[email]){msg.textContent="No account found with that email.";return;}
+  if(password.length < 8){msg.textContent="Use a password with at least 8 characters.";return;}
+  if(password !== confirm){msg.textContent="Passwords do not match.";return;}
+  accounts[email].password = password;
+  saveAccounts(accounts);
+  this.reset();
+  alert("Password updated. Please log in with your new password.");
+  showAuth("loginView");
+  document.getElementById("loginEmail").value = email;
+});
+function logout(){
+  localStorage.removeItem(SESSION_KEY);
+  sessionStorage.removeItem(SESSION_KEY);
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("auth").classList.remove("hidden");
+  document.getElementById("loginForm").reset();
+  showAuth("loginView");
+}
+function restoreSession(){
+  const raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+  if(!raw) return;
+  try{
+    const session = JSON.parse(raw);
+    if(getAccounts()[session.email]) startSession(session.email,!!localStorage.getItem(SESSION_KEY));
+  }catch(e){localStorage.removeItem(SESSION_KEY);sessionStorage.removeItem(SESSION_KEY);}
+}
+
+/* ---------------- NAVIGATION ---------------- */
+function navigate(page,button){
+  document.querySelectorAll(".page").forEach(el=>el.classList.add("hidden"));
+  const target = document.getElementById("page-"+page);
+  if(target) target.classList.remove("hidden");
+  document.querySelectorAll(".nav button").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
+  if(button && button.dataset.page) button.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(page==="codelab" && !document.getElementById("htmlCode").value) loadExample();
+  if(page==="profile") loadProfile();
+  if(page==="saved") renderSavedLessons();
+  if(page==="dashboard") updateDashboard();
+  if(page==="quiz") renderQuizQuestion();
+  if(page==="dictionary") renderDictionary();
+  if(page==="typing") resetTyping();
+  if(["learn","tutorials","shortcuts","codelab"].includes(page)){
+    const labels={learn:"Learn Computer",tutorials:"Tutorials",shortcuts:"Keyboard Shortcuts",codelab:"Code Lab"};
+    localStorage.setItem("techbuddy_recent_page",labels[page]);
+  }
+}
+
+
+function updateDashboard(){
+  const saved=getSavedLessons();
+  const completed=JSON.parse(localStorage.getItem("techbuddy_completed_lessons_v1")||"[]");
+  const total=Array.isArray(lessons)?lessons.length:7;
+  const count=completed.length;
+  const pct=total?Math.min(100,Math.round(count/total*100)):0;
+  const a=document.getElementById("dashSavedCount"),b=document.getElementById("dashCompletedCount"),c=document.getElementById("dashProgress"),r=document.getElementById("recentLessonText");
+  if(a)a.textContent=saved.length;if(b)b.textContent=count;if(c)c.textContent=pct+"%";
+  if(r)r.textContent=localStorage.getItem("techbuddy_recent_page")||"Start with Learn Computer, Tutorials, Keyboard Shortcuts, or Code Lab.";
+}
+
+/* ---------------- QUIZ TIME ---------------- */
+const techBuddyQuiz = [
+  {q:"What does CPU stand for?",a:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing User"],correct:0,why:"The CPU is the Central Processing Unit, which processes instructions."},
+  {q:"Which device is mainly used to type text into a computer?",a:["Monitor","Keyboard","Speaker","Printer"],correct:1,why:"A keyboard is an input device used to type letters, numbers, and commands."},
+  {q:"Which one is an operating system?",a:["Google Chrome","Microsoft Word","Windows","YouTube"],correct:2,why:"Windows is an operating system that manages the computer's hardware and software."},
+  {q:"What is the main function of a monitor?",a:["Display information","Print documents","Record sound","Store files"],correct:0,why:"A monitor is an output device that displays text, images, and video."},
+  {q:"Which shortcut is commonly used to copy selected text?",a:["Ctrl + V","Ctrl + X","Ctrl + C","Ctrl + Z"],correct:2,why:"Ctrl + C copies the selected text or item."},
+  {q:"Which part of a computer is often called its temporary working memory?",a:["RAM","SSD","Keyboard","Monitor"],correct:0,why:"RAM temporarily holds data and instructions that the computer is currently using."},
+  {q:"Which device is used to move the pointer on a desktop computer?",a:["Printer","Mouse","Speaker","Microphone"],correct:1,why:"A mouse controls the pointer and helps users select items on the screen."},
+  {q:"Which of these is an example of an input device?",a:["Monitor","Projector","Microphone","Speaker"],correct:2,why:"A microphone sends sound into the computer, so it is an input device."},
+  {q:"Which of these is an example of an output device?",a:["Scanner","Keyboard","Webcam","Printer"],correct:3,why:"A printer produces information from the computer on paper, making it an output device."},
+  {q:"What does URL identify?",a:["A website or web page address","A computer's battery level","A type of keyboard","A sound file"],correct:0,why:"A URL is the address used to locate a resource on the internet."},
+  {q:"Which application is mainly used to browse websites?",a:["Calculator","Web browser","File manager","Paint program"],correct:1,why:"A web browser opens and displays websites, such as Chrome, Firefox, or Edge."},
+  {q:"What is the purpose of a computer's hard drive or SSD?",a:["Display pictures","Play sound","Store files and programs","Type letters"],correct:2,why:"A hard drive or SSD provides long-term storage for files, applications, and the operating system."},
+  {q:"Which file extension is commonly used for a plain text file?",a:[".jpg",".mp3",".html",".txt"],correct:3,why:"The .txt extension is commonly used for plain text documents."},
+  {q:"What does Wi-Fi allow devices to do?",a:["Connect to a network wirelessly","Print without ink","Increase screen size","Charge a battery"],correct:0,why:"Wi-Fi lets compatible devices connect to a network without a physical network cable."},
+  {q:"Which password is the strongest choice?",a:["12345678","A mix of long words, numbers, and symbols","Your first name","password"],correct:1,why:"A long, unique password with varied characters is harder to guess. Do not reuse it across accounts."},
+  {q:"What should you do before opening an unexpected email attachment?",a:["Open it quickly","Forward it to everyone","Check whether the sender and attachment are trustworthy","Disable security settings"],correct:2,why:"Unexpected attachments can be unsafe. Verify the sender and file before opening anything."},
+  {q:"What is a computer virus?",a:["A screen setting","A type of monitor","A computer cable","Malicious software that can harm or disrupt a device"],correct:3,why:"A computer virus is a type of malware that can spread and interfere with files or systems."},
+  {q:"What is the main purpose of a folder?",a:["Organize and group files","Increase internet speed","Clean the screen","Record audio"],correct:0,why:"Folders help organize files so they are easier to find and manage."},
+  {q:"Which shortcut is commonly used to save a file?",a:["Ctrl + P","Ctrl + S","Ctrl + F","Ctrl + T"],correct:1,why:"Ctrl + S saves the current file in many desktop applications."},
+  {q:"What does the Recycle Bin usually hold?",a:["New applications","Downloaded music only","Deleted files waiting to be removed permanently","Open websites"],correct:2,why:"On Windows, deleted files are often moved to the Recycle Bin before permanent deletion."},
+  {q:"Which component performs most of the computer's instruction processing?",a:["Mouse","Monitor","Power cable","CPU"],correct:3,why:"The CPU carries out instructions and performs calculations for the computer."},
+  {q:"Which unit is commonly used to measure digital file size?",a:["Meter","Byte","Liter","Degree"],correct:1,why:"Digital information is measured in bytes and larger units such as kilobytes, megabytes, and gigabytes."},
+  {q:"What does downloading mean?",a:["Sending a file from your device to a website","Deleting a folder","Turning off a computer","Receiving a file from another device or the internet"],correct:3,why:"Downloading means receiving data or a file onto your device."},
+  {q:"What does uploading mean?",a:["Sending a file from your device to an online service or another device","Printing a document","Renaming a folder","Restarting a computer"],correct:0,why:"Uploading sends data from your device to a website, cloud service, or another system."},
+  {q:"Which program is commonly used to create slide presentations?",a:["Notepad","Microsoft PowerPoint","Calculator","File Explorer"],correct:1,why:"Microsoft PowerPoint is presentation software used to create slides."},
+  {q:"Which application is commonly used to create spreadsheets?",a:["Paint","Web browser","Microsoft Excel","Media player"],correct:2,why:"Microsoft Excel is spreadsheet software used to organize data and perform calculations."},
+  {q:"What does HTML mainly describe?",a:["A computer's power supply","A wireless signal","A photo editing filter","The structure and content of a web page"],correct:3,why:"HTML uses elements and tags to structure the content of web pages."},
+  {q:"What is a hyperlink?",a:["A clickable link to another page or resource","A computer fan","A type of printer","A password manager"],correct:0,why:"A hyperlink is a clickable reference that opens another page, file, or online resource."},
+  {q:"Why are software updates important?",a:["They always make a screen larger","They can fix bugs and improve security","They remove the need for passwords","They replace computer hardware"],correct:1,why:"Updates can fix problems, improve features, and address security vulnerabilities."},
+  {q:"Which action helps protect an online account?",a:["Sharing your password","Using the same password everywhere","Posting your password publicly","Turning on multi-factor authentication"],correct:3,why:"Multi-factor authentication adds another verification step beyond the password."}
+];
+let quizIndex=0, quizScore=0, quizAnswered=false;
+function renderQuizQuestion(){
+  const item=techBuddyQuiz[quizIndex];
+  document.getElementById("quizProgress").textContent="Question "+(quizIndex+1)+" of "+techBuddyQuiz.length;
+  document.getElementById("quizQuestion").textContent=item.q;
+  document.getElementById("quizOptions").innerHTML=item.a.map((answer,i)=>'<button type="button" onclick="answerQuiz('+i+')">'+answer+'</button>').join("");
+  document.getElementById("quizFeedback").textContent="";
+  document.getElementById("quizNextBtn").disabled=true;
+  document.getElementById("quizNextBtn").textContent=quizIndex===techBuddyQuiz.length-1?"See My Score":"Next Question";
+  document.getElementById("quizResult").textContent="";
+  document.getElementById("quizRestartBtn").style.display="none";
+  quizAnswered=false;
+}
+function answerQuiz(choice){
+  if(quizAnswered)return;
+  quizAnswered=true;
+  const item=techBuddyQuiz[quizIndex];
+  const buttons=document.querySelectorAll("#quizOptions button");
+  buttons.forEach((button,i)=>{button.disabled=true;if(i===item.correct)button.classList.add("quiz-correct");else if(i===choice)button.classList.add("quiz-wrong");});
+  if(choice===item.correct){quizScore++;document.getElementById("quizFeedback").textContent="✓ Correct! "+item.why;}
+  else document.getElementById("quizFeedback").textContent="Not quite. "+item.why;
+  document.getElementById("quizNextBtn").disabled=false;
+}
+function nextQuizQuestion(){
+  if(!quizAnswered)return;
+  if(quizIndex<techBuddyQuiz.length-1){quizIndex++;renderQuizQuestion();return;}
+  document.getElementById("quizQuestion").textContent="Quiz completed!";
+  document.getElementById("quizOptions").innerHTML="";
+  document.getElementById("quizProgress").textContent="Finished";
+  document.getElementById("quizFeedback").textContent="";
+  document.getElementById("quizNextBtn").disabled=true;
+  document.getElementById("quizNextBtn").style.display="none";
+  document.getElementById("quizRestartBtn").style.display="inline-flex";
+  document.getElementById("quizResult").textContent="Your score: "+quizScore+" out of "+techBuddyQuiz.length+"!";
+}
+function restartQuiz(){
+  quizIndex=0;quizScore=0;
+  document.getElementById("quizNextBtn").style.display="inline-flex";
+  renderQuizQuestion();
+}
+/* ---------------- PROFILE & SAVED LESSONS ---------------- */
+const SAVED_LESSONS_KEY = "techbuddy_saved_lessons_v1";
+function currentSession(){
+  try{return JSON.parse(localStorage.getItem(SESSION_KEY)||sessionStorage.getItem(SESSION_KEY)||"null");}
+  catch(e){return null;}
+}
+function saveProfile(){
+  const session=currentSession();
+  if(!session){document.getElementById("profileMessage").textContent="Please log in again.";return;}
+  const name=document.getElementById("profileName").value.trim();
+  if(!name){document.getElementById("profileMessage").textContent="Please enter your name.";return;}
+  const accounts=getAccounts();
+  if(!accounts[session.email])return;
+  accounts[session.email].name=name;saveAccounts(accounts);
+  session.name=name;
+  if(localStorage.getItem(SESSION_KEY))localStorage.setItem(SESSION_KEY,JSON.stringify(session));
+  else sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));
+  document.getElementById("userGreeting").textContent="Hello, "+name+"!";
+  document.getElementById("welcomeTitle").textContent="Welcome to TechBuddy, "+name+"!";
+  document.getElementById("profileMessage").textContent="Your profile has been updated.";
+}
+function uploadProfilePhoto(event){
+  const file=event.target.files&&event.target.files[0];
+  if(!file)return;
+  const message=document.getElementById("profileMessage");
+  if(!file.type.startsWith("image/")){message.textContent="Please choose an image file.";event.target.value="";return;}
+  if(file.size>2*1024*1024){message.textContent="Please choose an image smaller than 2 MB.";event.target.value="";return;}
+  const reader=new FileReader();
+  reader.onload=function(){
+    const session=currentSession();if(!session){message.textContent="Please log in again.";return;}
+    const accounts=getAccounts();if(!accounts[session.email]){message.textContent="Account not found. Please log in again.";return;}
+    accounts[session.email].profilePhoto=reader.result;saveAccounts(accounts);
+    showProfilePhoto(reader.result);message.textContent="Profile photo uploaded and saved on this device.";
+  };
+  reader.onerror=function(){message.textContent="Could not read that photo. Please try another image.";};
+  reader.readAsDataURL(file);
+}
+function showProfilePhoto(photo){
+  const img=document.getElementById("profilePhotoPreview"),fallback=document.getElementById("profilePhotoFallback");
+  if(photo){img.src=photo;img.style.display="block";fallback.style.display="none";}
+  else{img.removeAttribute("src");img.style.display="none";fallback.style.display="grid";}
+}
+function loadProfile(){
+  const session=currentSession();if(!session)return;
+  const user=getAccounts()[session.email]||{};
+  document.getElementById("profileName").value=user.name||session.name||"";
+  document.getElementById("profileEmail").value=session.email||"";
+  showProfilePhoto(user.profilePhoto||"");
+  document.getElementById("profilePhotoInput").value="";
+  document.getElementById("profileMessage").textContent="";
+}
+function getSavedLessons(){
+  try{return JSON.parse(localStorage.getItem(SAVED_LESSONS_KEY)||"[]");}catch(e){return [];}
+}
+function completeLesson(index){
+  const lesson=lessons[index];if(!lesson)return;
+  const done=JSON.parse(localStorage.getItem("techbuddy_completed_lessons_v1")||"[]");
+  if(!done.includes(lesson.title)){done.push(lesson.title);localStorage.setItem("techbuddy_completed_lessons_v1",JSON.stringify(done));}
+  updateDashboard();renderLessons(document.getElementById("lessonSearch")?.value.trim().toLowerCase()||"");alert("Lesson marked as complete. Great work!");
+}
+function saveLesson(index){
+  const lesson=lessons[index];if(!lesson)return;
+  const saved=getSavedLessons();
+  if(!saved.some(item=>item.title===lesson.title)){
+    saved.push({title:lesson.title,items:lesson.items});
+    localStorage.setItem(SAVED_LESSONS_KEY,JSON.stringify(saved));
+  }
+  renderSavedLessons();updateDashboard();
+  renderLessons(document.getElementById("lessonSearch")?.value.trim().toLowerCase()||"");
+  alert("Lesson saved! Open Save Lesson in the navigation to view it.");
+}
+function removeSavedLesson(title){
+  const saved=getSavedLessons().filter(item=>item.title!==title);
+  localStorage.setItem(SAVED_LESSONS_KEY,JSON.stringify(saved));renderSavedLessons();
+}
+function renderSavedLessons(){
+  const list=document.getElementById("savedLessonList");if(!list)return;
+  const saved=getSavedLessons();list.innerHTML="";
+  if(!saved.length){list.innerHTML='<div class="empty card">You have no saved lessons yet. Open Learn Computer and tap Save Lesson on a topic.</div>';return;}
+  saved.forEach(lesson=>{
+    const details=document.createElement("details");details.className="lesson";
+    const summary=document.createElement("summary");summary.textContent=lesson.title;details.appendChild(summary);
+    const content=document.createElement("div");content.className="lesson-content";
+    (lesson.items||[]).forEach(item=>{const h=document.createElement("h4");h.textContent=item[0];const p=document.createElement("p");p.textContent=item[1];content.append(h,p);});
+    const remove=document.createElement("button");remove.className="danger";remove.textContent="Remove from Saved Lessons";remove.onclick=()=>removeSavedLesson(lesson.title);content.appendChild(remove);
+    details.appendChild(content);list.appendChild(details);
+  });
+}
+
+/* ---------------- CERTIFICATE ---------------- */
+function generateCertificate(){
+  const name=document.getElementById("certificateName").value.trim();
+  const message=document.getElementById("certificateMessage");
+  if(!name){message.textContent="Please enter your name first.";document.getElementById("certificateName").focus();return;}
+  const course=document.getElementById("certificateCourse").value;
+  document.getElementById("certificateDisplayName").textContent=name;
+  document.getElementById("certificateDisplayCourse").textContent=course;
+  document.getElementById("certificateDisplayDate").textContent=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+  document.getElementById("certificatePrint").classList.remove("hidden");
+  document.getElementById("printCertificateButton").disabled=false;
+  message.textContent="Your certificate is ready. You can print it or save it as a PDF.";
+}
+function printCertificate(){
+  if(document.getElementById("certificatePrint").classList.contains("hidden")){alert("Create your certificate first.");return;}
+  window.print();
+}
+
+/* ---------------- COMPUTER LESSONS ---------------- */
+const lessons = [
+{title:"Lesson 1: Introduction to Computers",items:[
+["What is a computer?","A computer is an electronic device that receives data, processes it, stores it, and produces information. For example, you can use a computer to write a report or watch a video."],
+["Uses of computers","Computers help people study, communicate, work, create designs, manage information, and enjoy entertainment."],
+["Types of computers","Common types include desktop computers, laptops, tablets, smartphones, and servers. Each type is designed for different needs."]]},
+{title:"Lesson 2: Parts of a Computer",items:[
+["Monitor","The monitor is an output device that displays text, pictures, and videos."],
+["Keyboard","The keyboard is an input device used to type letters, numbers, and commands."],
+["Mouse","The mouse is a pointing device used to move the pointer, click, drag, and select items."],
+["System Unit","The system unit is the computer case that contains important internal components."],
+["CPU","The Central Processing Unit executes instructions and performs calculations. It is often called the computer's processor."],
+["Speakers","Speakers are output devices that play sound."],
+["Printer","A printer produces a paper copy of a document or image."]]},
+{title:"Lesson 3: Computer Hardware",items:[
+["Input devices","Input devices send data to a computer. Examples include a keyboard, mouse, microphone, scanner, and webcam."],
+["Output devices","Output devices present information from a computer. Examples include a monitor, printer, and speakers."],
+["Storage devices","Storage devices keep files and information. Examples include hard drives, solid-state drives, USB flash drives, and memory cards."],
+["Processing devices","The CPU and graphics processing unit (GPU) help process instructions, calculations, and visual information."]]},
+{title:"Lesson 4: Computer Software",items:[
+["System software","System software manages the computer and its hardware. An operating system is an example."],
+["Application software","Application software helps users do tasks, such as writing documents, browsing the web, editing photos, or playing games."],
+["Operating systems","Windows, macOS, Linux, Android, and iOS are operating systems. They help users interact with devices and run apps."]]},
+{title:"Lesson 5: Basic Computer Operations",items:[
+["Turn on a computer","Check that the power cable is connected, turn on the power source if needed, then press the computer's power button. Wait for it to start."],
+["Shut down a computer","Save your work, open the system power menu, and choose Shut down. Wait until the device turns off."],
+["Create folders","Open your file manager, choose a location, select New Folder, type a name, and confirm."],
+["Save files","Use Save or Save As in an application. Choose a folder, enter a file name, and tap Save."],
+["Copy and paste","Select text or a file, copy it, choose the destination, and paste it. On many Windows apps, use Ctrl+C and Ctrl+V."]]},
+{title:"Lesson 6: Internet Basics",items:[
+["What is the internet?","The internet is a worldwide network that connects computers and devices so they can share information."],
+["What is a browser?","A web browser is an app used to visit websites. Examples include Chrome, Firefox, Safari, and Edge."],
+["Search online","Open a browser, visit a search engine, type clear keywords, and compare trustworthy results."],
+["Use email","Sign in to an email service, choose Compose, enter the recipient and subject, write your message, and review it before sending."]]},
+{title:"Lesson 7: Computer Safety",items:[
+["Protect passwords","Use long, unique passwords. Do not share them, and enable multi-factor authentication when available."],
+["Avoid viruses","Install apps from trusted sources, keep software updated, and be careful with unexpected attachments and downloads."],
+["Safe browsing","Check website addresses, avoid suspicious links, and do not enter private details on websites you do not trust."],
+["Protect personal information","Share only what is necessary. Use privacy settings and avoid posting sensitive information publicly."]]},
+{title:"Lesson 8: Technology Chips",items:[
+["What is a computer chip?","A computer chip is a small piece of semiconductor material containing electronic circuits. Chips help devices process information."],
+["What is a processor?","The CPU carries out instructions and calculations. It is often called the computer's processor."],
+["Where chips are used","Chips are found in computers, phones, cars, appliances, and game consoles."],
+["Circuits and transistors","Tiny transistors control electrical signals inside many computer chips."]]},
+{title:"Lesson 9: Keyboard Skills",items:[
+["Home row keys","On a standard QWERTY keyboard, the home row is A, S, D, F, J, K, L, and semicolon."],
+["Important keys","Enter confirms a command or starts a new line. Backspace removes characters. Shift types capital letters. Spacebar inserts spaces."],
+["Typing practice","Practise short passages slowly and focus on accuracy before speed."],
+["Useful shortcuts","Ctrl+C copies, Ctrl+V pastes, Ctrl+X cuts, and Ctrl+Z undoes an action in many Windows applications."]]}
+];
+function renderLessons(filter=""){
+  const list=document.getElementById("lessonList");list.innerHTML="";
+  lessons.forEach((lesson,index)=>{
+    const matches=lesson.title.toLowerCase().includes(filter)||lesson.items.some(x=>(x[0]+" "+x[1]).toLowerCase().includes(filter));
+    if(!matches)return;
+    const details=document.createElement("details");details.className="lesson";if(index===0)details.open=true;
+    const summary=document.createElement("summary");summary.textContent=lesson.title;details.appendChild(summary);
+    const content=document.createElement("div");content.className="lesson-content";
+    lesson.items.forEach(item=>{const h=document.createElement("h4");h.textContent=item[0];const p=document.createElement("p");p.textContent=item[1];content.append(h,p);});
+    const savedTitles=getSavedLessons().map(item=>item.title);
+    const saveBtn=document.createElement("button");saveBtn.className="secondary";saveBtn.textContent=savedTitles.includes(lesson.title)?"✓ Saved":"🔖 Save Lesson";saveBtn.disabled=savedTitles.includes(lesson.title);saveBtn.onclick=()=>saveLesson(index);content.appendChild(saveBtn);
+    const completedTitles=JSON.parse(localStorage.getItem("techbuddy_completed_lessons_v1")||"[]");
+    const isComplete=completedTitles.includes(lesson.title);
+    const doneBtn=document.createElement("button");doneBtn.className="success";doneBtn.style.marginLeft="8px";doneBtn.textContent=isComplete?"✓ Completed":"✓ Mark Complete";doneBtn.disabled=isComplete;doneBtn.onclick=()=>completeLesson(index);content.appendChild(doneBtn);
+    details.appendChild(content);list.appendChild(details);
+  });
+  if(!list.children.length)list.innerHTML='<div class="empty">No lessons found. Try another search.</div>';
+}
+function filterLessons(){renderLessons(document.getElementById("lessonSearch").value.trim().toLowerCase());}
+function openGalleryLesson(index){
+  navigate("learn");
+  renderLessons("");
+  const items=document.querySelectorAll("#lessonList details");
+  items.forEach((item,i)=>{item.open=(i===index);});
+  const target=items[index];
+  if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+renderLessons();
+
+/* ---------------- KEYBOARD SHORTCUTS ---------------- */
+const shortcutData=[
+["Microsoft Word","Ctrl + C","Copy selected text or files"],["Basic","Ctrl + V","Paste copied or cut content"],["Basic","Ctrl + X","Cut selected content"],["Basic","Ctrl + Z","Undo the last action"],["Basic","Ctrl + Y","Redo an action"],["Basic","Ctrl + A","Select all"],["Basic","Ctrl + S","Save the current file"],["Basic","Ctrl + P","Print the current document"],["Basic","Ctrl + F","Find text"],["Basic","Ctrl + N","Create a new document or window"],["Basic","Ctrl + O","Open a file"],["Basic","Ctrl + W","Close the current document or tab"],["Basic","Ctrl + B","Bold selected text in many editors"],["Basic","Ctrl + I","Italic selected text in many editors"],["Basic","Ctrl + U","Underline selected text in many editors"],
+["Windows","Win + D","Show or hide the desktop"],["Windows","Win + E","Open File Explorer"],["Windows","Win + L","Lock the computer"],["Windows","Win + I","Open Settings"],["Windows","Win + R","Open the Run dialog"],["Windows","Win + S","Open Search"],["Windows","Win + Tab","Open Task View"],["Windows","Win + Shift + S","Capture part of the screen"],["Windows","Alt + Tab","Switch between open apps"],["Windows","Alt + F4","Close the active app"],
+["Browser","Ctrl + T","Open a new tab"],["Browser","Ctrl + W","Close the current tab"],["Browser","Ctrl + Shift + T","Reopen the last closed tab"],["Browser","Ctrl + Tab","Move to the next tab"],["Browser","Ctrl + L","Select the address bar"],["Browser","Ctrl + D","Bookmark the current page"],["Browser","Ctrl + H","Open browsing history"],["Browser","Ctrl + J","Open downloads"],["Browser","Ctrl + R","Reload the page"],["Browser","Ctrl + +","Zoom in"],["Browser","Ctrl + -","Zoom out"],
+["Files","Ctrl + Shift + N","Create a new folder in File Explorer"],["Files","F2","Rename the selected file"],["Files","Delete","Move selected item to Recycle Bin"],["Files","Shift + Delete","Delete without moving to Recycle Bin"],["Files","Ctrl + A","Select all items"],["Files","Alt + Enter","Open properties for selected item"],["Files","Ctrl + C","Copy selected file"],["Files","Ctrl + V","Paste copied file"]
+];
+let activeShortcut="All";
+function renderShortcuts(){
+  const categories=["All","Basic","Microsoft Word","Windows","Browser","Files"];
+  const tabs=document.getElementById("shortcutTabs");tabs.innerHTML="";
+  categories.forEach(cat=>{const b=document.createElement("button");b.textContent=cat;b.className=activeShortcut===cat?"active":"";b.onclick=()=>{activeShortcut=cat;renderShortcuts();};tabs.appendChild(b);});
+  const query=document.getElementById("shortcutSearch").value.trim().toLowerCase();
+  const list=document.getElementById("shortcutList");list.innerHTML="";
+  const matches=shortcutData.filter(x=>(activeShortcut==="All"||x[0]===activeShortcut)&&(x[1]+" "+x[2]).toLowerCase().includes(query));
+  matches.forEach(x=>{const row=document.createElement("div");row.className="shortcut";const desc=document.createElement("span");desc.textContent=x[2];const key=document.createElement("kbd");key.textContent=x[1];row.append(desc,key);list.appendChild(row);});
+  if(!matches.length)list.innerHTML='<div class="empty">No shortcuts found.</div>';
+}
+renderShortcuts();
+
+/* ---------------- CODE LAB ---------------- */
+const examples={
+hello:{html:'<main><h1>Hello, TechBuddy!</h1><p>Welcome to my first website.</p><button onclick="alert(\'Welcome to TechBuddy!\')">Click Me</button></main>',css:'body {\\n  background: lightblue;\\n  text-align: center;\\n  font-family: Arial, sans-serif;\\n  padding: 30px;\\n}\\nh1 { color: blue; }',js:'console.log("Welcome to TechBuddy!");'},
+profile:{html:'<div class="profile"><h1>My Personal Profile</h1><p>Hello! My name is Alex.</p><p>I am learning how to create websites.</p><button id="hello">Say Hello</button></div>',css:'body { font-family: Arial; background: #eef5ff; text-align: center; padding: 30px; }\\n.profile { background: white; padding: 25px; border-radius: 15px; }\\nh1 { color: #1769c2; }',js:'document.getElementById("hello").addEventListener("click", () => alert("Nice to meet you!"));'},
+calculator:{html:'<h1>Simple Calculator</h1><input id="a" type="number" placeholder="First number"><input id="b" type="number" placeholder="Second number"><button id="add">Add Numbers</button><h2 id="answer">Answer: </h2>',css:'body { font-family: Arial; text-align: center; padding: 25px; }\\ninput,button { padding: 10px; margin: 5px; }\\nbutton { background: #1769c2; color: white; border: 0; border-radius: 6px; }',js:'document.getElementById("add").onclick = function(){\\n const a = Number(document.getElementById("a").value);\\n const b = Number(document.getElementById("b").value);\\n document.getElementById("answer").textContent = "Answer: " + (a+b);\\n};'},
+color:{html:'<h1>Color Changing Button</h1><p>Tap the button to change the background color.</p><button id="change">Change Color</button>',css:'body { font-family: Arial; text-align: center; padding: 40px; transition: background .3s; }\\nbutton { padding: 12px 20px; border: 0; border-radius: 8px; background: #1769c2; color: white; }',js:'const colors = ["lightblue","lightpink","lightgreen","lavender","wheat"];\\nlet i = 0;\\ndocument.getElementById("change").onclick = function(){\\n document.body.style.background = colors[i % colors.length];\\n i++;\\n};'},
+form:{html:'<h1>Simple Registration Form</h1><form id="form"><input id="name" placeholder="Your name" required><br><input id="email" type="email" placeholder="Your email" required><br><button>Register</button></form><p id="result"></p>',css:'body { font-family: Arial; text-align: center; padding: 25px; }\\ninput { padding: 10px; margin: 7px; width: 80%; max-width: 280px; }\\nbutton { padding: 10px 18px; background: #1769c2; color: white; border: 0; border-radius: 6px; }',js:'document.getElementById("form").onsubmit = function(event){\\n event.preventDefault();\\n document.getElementById("result").textContent = "Thank you, " + document.getElementById("name").value + "!";\\n};'},
+website:{html:'<header><h1>My First Website</h1></header><main><h2>Welcome!</h2><p>This is a simple website made with HTML, CSS, and JavaScript.</p><button id="more">Learn More</button><p id="message"></p></main>',css:'body { margin: 0; font-family: Arial; text-align: center; }\\nheader { background: #1769c2; color: white; padding: 25px; }\\nmain { padding: 30px; }\\nbutton { background: #1769c2; color: white; padding: 12px 18px; border: 0; border-radius: 8px; }',js:'document.getElementById("more").onclick = function(){\\n document.getElementById("message").textContent = "You have created your first interactive website!";\\n};'}
+};
+function loadExample(){
+  const ex=examples[document.getElementById("exampleSelect").value];
+  document.getElementById("htmlCode").value=ex.html.replace(/\\n/g,"\n").replace(/\\'/g,"'");
+  document.getElementById("cssCode").value=ex.css.replace(/\\n/g,"\n");
+  document.getElementById("jsCode").value=ex.js.replace(/\\n/g,"\n");
+  runCode();
+}
+function runCode(){
+  const html=document.getElementById("htmlCode").value;
+  const css=document.getElementById("cssCode").value;
+  const js=document.getElementById("jsCode").value;
+  const safeScript=js.replace(/<\/script/gi,"<\\/script");
+  const output='<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>'+css.replace(/<\/style/gi,"<\\/style")+'</style></head><body>'+html+'<scr'+'ipt>'+safeScript+'<\/scr'+'ipt></body></html>';
+  const preview=document.getElementById("codePreview");
+  if(preview) preview.srcdoc=output;
+}
+function clearCode(){
+  document.getElementById("htmlCode").value="";
+  document.getElementById("cssCode").value="";
+  document.getElementById("jsCode").value="";
+  const preview=document.getElementById("codePreview");
+  if(preview) preview.srcdoc="";
+}
+function resetExample(){loadExample();}
+
+/* ---------------- TUTORIALS ---------------- */
+const tutorials=[
+["Microsoft Word","Create and format a document.",["Open Microsoft Word and choose a blank document.","Click the page and type your text.","Select text to change its font, size, color, or alignment.","Choose File > Save As, select a folder, enter a file name, and save."],"Example: Create a one-page introduction about yourself."],
+["PowerPoint Presentation","Build a simple slide presentation.",["Open PowerPoint and choose Blank Presentation or a template.","Add a title to the first slide.","Choose Home > New Slide to add more slides.","Use Insert to add pictures or shapes.","Select Slide Show to preview, then save your presentation."],"Example: Make five slides about computer parts."],
+["Microsoft Excel","Organize information in rows and columns.",["Open Excel and create a blank workbook.","Enter headings in the first row.","Type information into the cells below each heading.","Use a formula such as =SUM(B2:B5) to add numbers.","Save your workbook."],"Example: Create a simple weekly expense list."],
+["Install Software","Install applications safely.",["Check that your device has enough storage.","Use the official website or trusted app store.","Download the correct version for your device.","Open the installer and follow its instructions.","Review requested permissions and avoid unknown bundled apps."],"Example: Install an application from its official publisher."],
+["Create Folders","Keep files organized.",["Open File Explorer or your device's file manager.","Go to the location where you want the folder.","Choose New Folder or the plus button.","Type a clear folder name and confirm.","Move related files into the folder."],"Example: Create a folder named School Projects."],
+["Save and Organize Files","Keep your work easy to find.",["Choose Save or Save As in your app.","Pick a folder that makes sense for the project.","Use a clear file name.","Choose the correct file type when needed.","Save changes regularly and keep a backup."],"Example: Save a report as Computer_Lesson.docx."],
+["Use Google Chrome","Browse websites and manage tabs.",["Open Chrome.","Tap the address bar and enter a website or search words.","Use the plus button to open a new tab.","Use the menu to view bookmarks, history, and downloads.","Keep Chrome updated and avoid suspicious links."],"Example: Search for beginner computer lessons."],
+["Create an HTML Website","Build your first webpage.",["Open Acode or another text editor.","Create a file named index.html.","Write the basic HTML structure with html, head, and body elements.","Add a heading and paragraph inside the body.","Save and open the file in the browser preview."],"Example: Add a heading that says Hello, World!"],
+["Use Visual Studio Code","Work with code files.",["Install Visual Studio Code from its official source on a supported computer.","Open a project folder.","Create an index.html file.","Write and save your code.","Use a browser preview or a suitable extension to view the page."],"Note: VS Code desktop is not the same as the Acode Android app."],
+["Use Acode","Edit and preview code on Android.",["Install Acode from a trusted app store or its official source.","Open Acode and create a new file.","Name the file index.html.","Paste or write your HTML, CSS, and JavaScript.","Save the file, then use Preview to test your website."],"Tip: Keep your project files together in one folder."]
+];
+function renderTutorials(){
+  const list=document.getElementById("tutorialList");list.innerHTML="";
+  tutorials.forEach(t=>{
+    const card=document.createElement("article");card.className="card tutorial-card";
+    const title=document.createElement("h3");title.textContent=t[0];
+    const intro=document.createElement("p");intro.textContent=t[1];
+    const ol=document.createElement("ol");t[2].forEach(step=>{const li=document.createElement("li");li.textContent=step;ol.appendChild(li);});
+    const example=document.createElement("p");example.innerHTML="<b>Example:</b> ";example.append(document.createTextNode(t[3].replace("Example: ","")));
+    card.append(title,intro,ol,example);list.appendChild(card);
+  });
+}
+renderTutorials();
+
+/* ---------------- TECH TOPICS ---------------- */
+const news=[
+["🤖","Artificial Intelligence","AI systems can recognize patterns, generate content, translate languages, and help people complete tasks. Always check important AI-generated information."],
+["🖥️","Computer Technology","Modern computers use processors, memory, storage, and graphics hardware to run applications and handle information."],
+["📱","New Gadgets","Smartphones, tablets, smartwatches, and connected devices combine computing, sensors, and wireless communication."],
+["📲","Mobile Technology","Mobile technology lets people communicate, learn, work, and access online services through portable devices."],
+["🛡️","Cybersecurity","Cybersecurity protects devices, accounts, networks, and information. Use updates, strong passwords, and multi-factor authentication."],
+["🔄","Software Updates","Updates can add features, fix errors, and address security problems. Install updates from trusted sources."],
+["🌍","Internet Technology","The internet connects devices around the world and supports websites, email, video calls, and online learning."],
+["💡","Technology Innovations","New ideas in robotics, renewable energy, accessibility, and computing can help solve real-world problems."]
+];
+function renderNews(){
+  const grid=document.getElementById("newsGrid");grid.innerHTML="";
+  news.forEach(n=>{const card=document.createElement("article");card.className="news-card";const icon=document.createElement("div");icon.className="news-icon";icon.textContent=n[0];const h=document.createElement("h3");h.textContent=n[1];const p=document.createElement("p");p.textContent=n[2];card.append(icon,h,p);grid.appendChild(card);});
+}
+renderNews();
+
+
+/* ---------------- TECHBUDDY ADVENTURE QUESTS ---------------- */
+const techQuestInfo={
+ hardware:{label:"Hardware",points:25},
+ shortcuts:{label:"Shortcuts",points:25},
+ code:{label:"Coding",points:25},
+ quiz:{label:"Quiz",points:25}
+};
+function getTechQuestState(){
+  try{return JSON.parse(localStorage.getItem("techBuddyQuests")||"{}")}catch(e){return {}}
+}
+function startTechQuest(key,page){
+  const state=getTechQuestState();
+  if(!state[key]){state[key]=true;localStorage.setItem("techBuddyQuests",JSON.stringify(state))}
+  updateTechQuestDisplay();
+  navigate(page);
+}
+function updateTechQuestDisplay(){
+  const state=getTechQuestState();
+  const keys=Object.keys(techQuestInfo);
+  const completed=keys.filter(k=>state[k]).length;
+  const xp=completed*25;
+  const xpEl=document.getElementById("adventureXP");
+  const progressText=document.getElementById("questProgressText");
+  const progressBar=document.getElementById("questProgressBar");
+  const badges=document.getElementById("questBadges");
+  if(xpEl)xpEl.textContent=xp;
+  if(progressText)progressText.textContent=completed+" / 4 missions explored";
+  if(progressBar)progressBar.style.width=(completed/4*100)+"%";
+  if(badges){
+    badges.innerHTML="";
+    keys.forEach(k=>{
+      const span=document.createElement("span");
+      span.className=state[k]?"earned-badge":"locked-badge";
+      span.textContent=(state[k]?"🏅 ":"🔒 ")+techQuestInfo[k].label;
+      badges.appendChild(span);
+    });
+  }
+  keys.forEach(k=>{
+    const btn=document.querySelector('.quest-card button[onclick*="'+k+'"]');
+    if(btn){const card=btn.closest(".quest-card");if(card)card.classList.toggle("quest-done",!!state[k]);btn.innerHTML=state[k]?"✓ Mission explored":"Explore mission <span>→</span>"}
+  });
+}
+
+
+/* ---------------- TYPING SPEED CHALLENGE ---------------- */
+const typingSentence="Technology helps us learn, create, communicate, and explore new ideas every day.";
+let typingStartedAt=null,typingTimer=null,typingFinished=false;
+function updateTypingStats(){
+ const input=document.getElementById("typingInput");if(!input)return;
+ const typed=input.value,elapsed=typingStartedAt?Math.max(1,Math.floor((Date.now()-typingStartedAt)/1000)):0;
+ const correct=typed.split("").filter((ch,i)=>ch===typingSentence[i]).length;
+ const accuracy=typed.length?Math.round(correct/typed.length*100):100;
+ const words=typed.trim()?typed.trim().split(/\s+/).length:0;
+ document.getElementById("typingTime").textContent=elapsed+"s";
+ document.getElementById("typingWpm").textContent=elapsed?Math.round(words/(elapsed/60)):0;
+ document.getElementById("typingAccuracy").textContent=accuracy+"%";
+}
+function startTypingClock(){if(typingStartedAt||typingFinished)return;typingStartedAt=Date.now();typingTimer=setInterval(updateTypingStats,500);}
+function finishTyping(){
+ if(typingFinished)return;typingFinished=true;if(typingTimer)clearInterval(typingTimer);updateTypingStats();
+ const typed=document.getElementById("typingInput").value;
+ const elapsed=typingStartedAt?Math.max(1,Math.round((Date.now()-typingStartedAt)/1000)):0;
+ document.getElementById("typingResult").textContent=typed===typingSentence?
+ "🎉 Excellent! You typed the full sentence correctly in "+elapsed+" seconds. Your WPM and accuracy are shown above.":
+ "Challenge finished! You typed "+typed.length+" of "+typingSentence.length+" characters. Tap Try Again to practice and improve.";
+}
+function resetTyping(){
+ if(typingTimer)clearInterval(typingTimer);typingStartedAt=null;typingFinished=false;
+ document.getElementById("typingInput").value="";document.getElementById("typingTime").textContent="0s";
+ document.getElementById("typingWpm").textContent="0";document.getElementById("typingAccuracy").textContent="100%";
+ document.getElementById("typingResult").textContent="Ready! Start typing when you're ready.";
+}
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="typingInput"){startTypingClock();updateTypingStats();if(e.target.value===typingSentence)finishTyping();}});
+/* ---------------- TECH DICTIONARY ---------------- */
+const techDictionary=[
+ ["Algorithm","A set of step-by-step instructions used to solve a problem or complete a task."],
+ ["App","A software program designed to help users do a particular task."],
+ ["Browser","An application used to open and view websites, such as Chrome or Firefox."],
+ ["CPU","Central Processing Unit; the main processor that carries out instructions in a computer."],
+ ["Cybersecurity","The practice of protecting computers, networks, and information from digital threats."],
+ ["Data","Information that a computer can store, process, or share."],
+ ["Download","To receive a file or information from the internet or another device."],
+ ["Hardware","The physical parts of a computer that you can touch."],
+ ["HTML","HyperText Markup Language; the standard language used to structure web pages."],
+ ["Internet","A worldwide network that connects computers and other devices."],
+ ["Keyboard","An input device with keys used to type letters, numbers, and commands."],
+ ["Memory (RAM)","Temporary working memory that holds information currently being used."],
+ ["Operating System","The main software that manages a device and lets applications run."],
+ ["Password","A secret combination used to help protect an account or device."],
+ ["Software","Programs and instructions that tell a computer what to do."],
+ ["URL","The address used to find a page or resource on the web."],
+ ["USB","Universal Serial Bus; a common connection standard for devices and accessories."],
+ ["Wi-Fi","Wireless technology that lets devices connect to a network."]
+];
+function renderDictionary(){
+ const list=document.getElementById("dictionaryList");if(!list)return;
+ const q=(document.getElementById("dictionarySearch").value||"").trim().toLowerCase();
+ const matches=techDictionary.filter(x=>(x[0]+" "+x[1]).toLowerCase().includes(q));list.innerHTML="";
+ matches.forEach(x=>{const card=document.createElement("article");card.className="dictionary-entry";const h=document.createElement("h3");h.textContent=x[0];const p=document.createElement("p");p.textContent=x[1];card.append(h,p);list.appendChild(card);});
+ document.getElementById("dictionaryEmpty").classList.toggle("hidden",matches.length>0);
+}
+/* ---------------- COMPUTER GUIDE VOICE INTRODUCTIONS ---------------- */
+function speakComputerCard(button){
+ const card=button.closest(".type-card");if(!card)return;
+ const title=card.querySelector("h3")?.textContent||"Computer part";
+ const description=card.querySelector("p")?.textContent||"";
+ const use=card.querySelector(".type-use")?.textContent||"";
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){alert("Voice introduction is not supported in this browser. Try opening TechBuddy in Chrome.");return;}
+ window.speechSynthesis.cancel();const speech=new SpeechSynthesisUtterance("Hello! This is "+title+". "+description+" "+use);
+ speech.lang="en-US";speech.rate=0.9;speech.pitch=1.05;window.speechSynthesis.speak(speech);
+}
+
+/* ---------------- INITIALIZE ---------------- */
+loadExample();
+updateTechQuestDisplay();
+restoreSession();
+function checkPartsAnswer(){
+  const choice=document.getElementById("partsQuestion").value;
+  const result=document.getElementById("partsAnswer");
+  if(!choice){result.textContent="Please choose an answer first.";result.style.color="#9a6411";return;}
+  if(choice==="CPU"){result.textContent="✓ Correct! The CPU processes instructions and performs calculations.";result.style.color="#16834a";}
+  else{result.textContent="Not quite. Try again! Hint: CPU stands for Central Processing Unit.";result.style.color="#b34a4a";}
+}
+
+</script>
+</body>
+</html>
